@@ -4,6 +4,14 @@
   "installCommand": "npm install --omit=optional",
   "rewrites": [
     {
+      "source": "/clothing-lab",
+      "destination": "/clothing-lab.html"
+    },
+    {
+      "source": "/clothing-lab/",
+      "destination": "/clothing-lab.html"
+    },
+    {
       "source": "/api/market",
       "destination": "/api/tools?action=market"
     },
