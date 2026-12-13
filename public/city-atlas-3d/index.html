@@ -31,7 +31,9 @@
 @media(max-width:800px){body{font-size:14px}.layout{display:flex;flex-direction:column}.main{order:-1;position:relative;width:100%;height:auto;min-height:0}.scene{height:clamp(260px,46dvh,540px);min-height:0}.quickbar{padding:6px 9px;gap:6px}.quickbar button{min-height:40px;padding:7px 11px}.quickbar .nightreadout{font-size:10px}.stats{grid-template-columns:repeat(4,minmax(0,1fr))}.stats .stat{padding:8px 6px;min-width:0}.stat span{display:block;font-size:9px;line-height:1.25}.stat strong{font-size:16px}.status{min-height:36px;max-height:105px;overflow:auto}.tabnav{grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;padding:7px 0;top:0;z-index:10}.tabnav button{min-height:44px;font-size:11px;padding:6px 2px}.panel{border-radius:10px;padding:12px;gap:11px}aside{padding:0 10px 18px;border-right:0;gap:5px}input:not([type=checkbox]):not([type=range]),select,textarea{font-size:16px!important;min-height:44px}.panel button{min-height:44px}.listingrow button{min-height:40px}.listinglist{max-height:none}.listingtag{min-height:32px;padding:6px 8px}.legend{font-size:9px;max-width:calc(100% - 16px)}.overlay{max-width:calc(100% - 20px)}.overlay .note{font-size:10px}.providerhint{font-size:12px}#map{height:clamp(190px,30dvh,320px)}.listingcard{max-height:82%}.listingdialog{max-height:90dvh;overflow:auto}}
 @media(max-width:365px){.tabnav button{font-size:10px}.quickbar button{font-size:11px}.stat strong{font-size:14px}}
 .scene:fullscreen{height:100%;width:100%;min-height:0}
-@media(max-width:800px){.viewerjump{display:block;width:100%;min-height:38px;margin:0 0 3px;color:#c5d9e7;font-size:12px;background:#233447;border-color:#42596e}.quickbar .version{margin-left:auto}}@media(min-width:801px){.viewerjump{display:none}}.aerialcredit{position:absolute;right:8px;bottom:8px;background:#172333dd;color:white;font-size:10px;padding:3px 6px;border-radius:4px;pointer-events:none;z-index:4}.scene:has(.aerialcredit:not([hidden])) .hint{display:none}.aerialStatus{font-size:11px;color:#b4c8d8}.quickbar #aerialToggle[aria-pressed=true]{background:#c7dce9;color:#172333;border-color:#c7dce9}.scene.touring .aerialcredit{top:8px;bottom:auto}.aerialcontrols{display:grid;gap:8px;padding:9px;border:1px solid #42596e;border-radius:8px}@media(max-width:800px){.aerialcredit{font-size:9px;bottom:4px}.scene:has(.aerialcredit:not([hidden])) .legend{bottom:25px}.quickbar #aerialToggle{min-height:40px}}</style>
+@media(max-width:800px){.viewerjump{display:block;width:100%;min-height:38px;margin:0 0 3px;color:#c5d9e7;font-size:12px;background:#233447;border-color:#42596e}.quickbar .version{margin-left:auto}}@media(min-width:801px){.viewerjump{display:none}}.aerialcredit{position:absolute;right:8px;bottom:8px;background:#172333dd;color:white;font-size:10px;padding:3px 6px;border-radius:4px;pointer-events:none;z-index:4}.scene:has(.aerialcredit:not([hidden])) .hint{display:none}.aerialStatus{font-size:11px;color:#b4c8d8}.quickbar #aerialToggle[aria-pressed=true]{background:#c7dce9;color:#172333;border-color:#c7dce9}.scene.touring .aerialcredit{top:8px;bottom:auto}.aerialcontrols{display:grid;gap:8px;padding:9px;border:1px solid #42596e;border-radius:8px}@media(max-width:800px){.aerialcredit{font-size:9px;bottom:4px}.scene:has(.aerialcredit:not([hidden])) .legend{bottom:25px}.quickbar #aerialToggle{min-height:40px}}
+.activitydeck{display:grid;gap:5px;background:#172333;padding:7px 12px;border-top:1px solid #344250}.activityrow{display:grid;gap:4px}.activityrow .row{justify-content:space-between;gap:6px}.activityrow strong{font-size:11px;font-weight:650;color:#c4d9e9}.activityrow output{font-size:11px;color:#d4e2ee;font-variant-numeric:tabular-nums}.activityrow progress{width:100%;height:8px;accent-color:#a9cce1;border:0;border-radius:10px;overflow:hidden}.activityrow progress::-webkit-progress-bar{background:#34475c;border-radius:10px}.activityrow progress::-webkit-progress-value{background:#a9cce1;border-radius:10px}.activityrow progress::-moz-progress-bar{background:#a9cce1;border-radius:10px}.activityrow[data-state=error] progress{accent-color:#d99b8a}.activityrow[data-state=error] progress::-webkit-progress-value{background:#d99b8a}.activityrow[data-state=done] progress::-webkit-progress-value{background:#8ab7a6}.activityrow small{font-size:10px;overflow-wrap:anywhere}.tourbar .toursettings{flex-basis:100%;display:grid;gap:6px}.tourbar .toursettings select{width:100%}.tourbar progress{width:100%;height:8px;accent-color:#a9cce1}.scene.touring .aerialcredit{top:auto;bottom:4px;left:8px;right:auto}.scene.touring .tourcaption{bottom:26px}@media(max-width:800px){.activitydeck{padding:6px 10px}.activityrow small{font-size:10px}.activityrow progress{height:7px}.scene{height:clamp(260px,48dvh,550px)}}
+</style>
 </head><body>
 <header><div><div class="eyebrow">Internal Apps / Geospatial</div><h1>City Atlas 3D</h1></div><a class="home" href="/">← All apps</a></header>
 <div class="layout"><aside id="controlPanel"><nav class="tabnav" id="controlTabs" role="tablist" aria-label="City tools"><button type="button" id="tabMap" role="tab" data-tab="map" aria-controls="panelMap" aria-selected="true" tabindex="0">Map</button><button type="button" id="tabScene" role="tab" data-tab="scene" aria-controls="panelScene" aria-selected="false" tabindex="-1">Scene</button><button type="button" id="tabGrowth" role="tab" data-tab="growth" aria-controls="panelGrowth" aria-selected="false" tabindex="-1">Growth</button><button type="button" id="tabTour" role="tab" data-tab="tour" aria-controls="panelTour" aria-selected="false" tabindex="-1">Tour</button><button type="button" id="tabListings" role="tab" data-tab="listings" aria-controls="panelListings" aria-selected="false" tabindex="-1">Listings</button><button type="button" id="tabExport" role="tab" data-tab="export" aria-controls="panelExport" aria-selected="false" tabindex="-1">Export</button></nav><button type="button" class="viewerjump" id="viewerJump">↑ Back to 3D view</button>
@@ -48,35 +50,40 @@
 <section class="panel tabpanel" id="panelScene" role="tabpanel" aria-labelledby="tabScene" hidden><div class="sectionhead"><h2>Scene controls</h2><span class="num">02</span></div>
 <div class="toolbar"><button id="iso">Isometric</button><button id="top">Top view</button><button id="street">Low angle</button><button id="fit">Reset view</button></div><div class="layers"><label><input type="checkbox" id="buildings" checked> Buildings</label><label><input type="checkbox" id="roads" checked> Roads</label><label><input type="checkbox" id="parks" checked> Green space</label><label><input type="checkbox" id="water" checked> Water</label></div>
 <label for="height">Height exaggeration <strong id="heightLabel">1.0×</strong></label><input id="height" type="range" min=".5" max="5" value="1" step=".1">
-<div class="aerialcontrols"><label for="groundMode">3D ground surface</label><select id="groundMode"><option value="basic">Basic / vector</option><option value="aerial">Aerial / satellite imagery</option></select><label><input type="checkbox" id="aerialOverlays"> Show mapped roads, parks and water above imagery</label><label for="aerialQuality">Imagery resolution</label><select id="aerialQuality"><option value="1024" selected>Standard · 1024 px</option><option value="2048">High · 2048 px</option></select><div id="aerialStatus" class="aerialStatus" role="status">USGS / USDA aerial imagery · contiguous U.S. coverage</div><button id="aerialRetry" type="button" hidden>Retry imagery</button></div><label for="style">Model appearance</label><select id="style"><option value="daylight" selected>Daylight · pale sky / gray buildings</option><option value="atlas">Atlas · mapped vs estimated</option><option value="clay">Clay · architectural white</option><option value="night">Night · illuminated city</option></select><label for="nightQuality">Night lighting density</label><select id="nightQuality"><option value="auto" selected>Auto · adapt to device</option><option value="low">Low · fewer windows</option><option value="high">High · more windows</option></select><label><input type="checkbox" id="spin"> Auto-rotate</label>
+<div class="aerialcontrols"><label for="groundMode">3D ground surface</label><select id="groundMode"><option value="basic">Basic / vector</option><option value="aerial">Aerial / satellite imagery</option></select><label><input type="checkbox" id="aerialOverlays"> Show mapped roads, parks and water above imagery</label><label for="aerialQuality">Imagery resolution</label><select id="aerialQuality"><option value="1024">Standard · 1024 px</option><option value="2048" selected>High · 2048 px</option></select><div id="aerialStatus" class="aerialStatus" role="status">USGS / USDA aerial imagery · contiguous U.S. coverage</div><button id="aerialRetry" type="button" hidden>Retry imagery</button></div><label for="style">Model appearance</label><select id="style"><option value="daylight" selected>Daylight · pale sky / gray buildings</option><option value="atlas">Atlas · mapped vs estimated</option><option value="clay">Clay · architectural white</option><option value="night">Night · illuminated city</option></select><label for="nightQuality">Night lighting density</label><select id="nightQuality"><option value="auto" selected>Auto · adapt to device</option><option value="low">Low · fewer windows</option><option value="high">High · more windows</option></select><label><input type="checkbox" id="spin"> Auto-rotate</label>
 <small>Explicit heights take priority, then tagged floor counts (3 m per floor). Untagged houses: 2 floors; offices: 10; towers: 30. Ground is flat.</small></section>
-<section class="panel tabpanel" id="panelGrowth" role="tabpanel" aria-labelledby="tabGrowth" hidden><div class="sectionhead"><h2>City growth</h2><span class="num">10 seconds</span></div><div class="growthbar" aria-label="City growth playback"><button id="growPlay" class="play" disabled>▶ Play growth</button><button id="growReplay" disabled>↻ Replay</button><button id="growFinish" disabled>Show full city</button><div class="growthtrack"><progress id="growProgress" max="10" value="0" aria-label="Growth progress"></progress><output id="growTime">0.0 / 10 s</output></div></div><small>Draw the road network and raise buildings from the center outward. Use the camera controls in Scene.</small></section><section class="panel tabpanel" id="panelTour" role="tabpanel" aria-labelledby="tabTour" hidden><div class="sectionhead"><h2>Cinematic flight</h2><span class="num">20 seconds</span></div><div class="tourbar" aria-label="Cinematic camera tour"><button id="tourPlay" class="touraction" disabled>▶ Tour</button><select id="tourDestination" aria-label="Tour street or landmark" disabled><option value="auto">Automatic route</option></select><button id="tourRecord" class="recordaction" aria-pressed="false" disabled>● Record</button><button id="tourStop" disabled>Stop</button><output id="tourTime">20 s flight</output></div><small>Choose a mapped street or landmark, fly through the city, and record the tour if your browser supports video capture.</small></section><section class="panel tabpanel" id="panelListings" role="tabpanel" aria-labelledby="tabListings" hidden><div id="listingPanel"></div><div class="sectionhead"><h2>Property listings</h2><span class="num">06</span></div>
+<section class="panel tabpanel" id="panelGrowth" role="tabpanel" aria-labelledby="tabGrowth" hidden><div class="sectionhead"><h2>City growth</h2><span class="num">10 seconds</span></div><div class="growthbar" aria-label="City growth playback"><button id="growPlay" class="play" disabled>▶ Play growth</button><button id="growReplay" disabled>↻ Replay</button><button id="growFinish" disabled>Show full city</button><div class="growthtrack"><progress id="growProgress" max="10" value="0" aria-label="Growth progress"></progress><output id="growTime">0.0 / 10 s</output></div></div><small>Draw the road network and raise buildings from the center outward. Use the camera controls in Scene.</small></section><section class="panel tabpanel" id="panelTour" role="tabpanel" aria-labelledby="tabTour" hidden><div class="sectionhead"><h2>Cinematic flight</h2><span class="num">20 seconds</span></div><div class="tourbar" aria-label="Cinematic camera tour"><button id="tourPlay" class="touraction" disabled>▶ Tour</button><select id="tourDestination" aria-label="Tour street or landmark" disabled><option value="auto">Automatic route</option></select><button id="tourRecord" class="recordaction" aria-pressed="false" disabled>● Record</button><button id="tourStop" disabled>Stop</button><output id="tourTime">20 s flight</output><progress id="tourProgress" max="20" value="0" aria-label="Tour progress"></progress><div class="toursettings"><label for="tourQuality">Tour detail</label><select id="tourQuality"><option value="auto" selected>Auto · sharper flight corridor</option><option value="overview">Overview imagery only · faster start</option></select><label for="tourAltitude">Camera clearance</label><select id="tourAltitude"><option value="safe" selected>Auto · avoid mapped building footprints</option><option value="high">Elevated · more clearance</option></select><small>Detail photography is preloaded before flight. Camera clearance is estimated from mapped building shapes.</small></div></div><small>Choose a mapped street or landmark, fly through the city, and record the tour if your browser supports video capture.</small></section><section class="panel tabpanel" id="panelListings" role="tabpanel" aria-labelledby="tabListings" hidden><div id="listingPanel"></div><div class="sectionhead"><h2>Property listings</h2><span class="num">06</span></div>
 <div class="layers"><label><input id="listingVisible" type="checkbox" checked> Show listings</label><label><input id="listingApprox" type="checkbox"> Approx. highlights</label></div>
 <form id="listingForm" class="listingform"><label>Street address<input id="listingAddress" required maxlength="220" placeholder="Street, city, state, ZIP"></label><div class="coords"><label>Price (USD)<input id="listingPrice" required type="number" min="1" max="1000000000" step="1" placeholder="550000"></label><label>Bedrooms<input id="listingBeds" required type="number" min="0" max="100" step="1" placeholder="3"></label></div><label>Description<input id="listingDesc" maxlength="280" placeholder="One-line property description"></label><details><summary>Optional coordinates & booking link</summary><div class="coords"><label>Latitude<input id="listingLat" type="number" step="any" min="-90" max="90"></label><label>Longitude<input id="listingLon" type="number" step="any" min="-180" max="180"></label></div><label>Booking page URL<input id="listingBooking" type="url" placeholder="https://..."></label></details><div class="row"><button class="primary grow" id="listingSave" type="submit">Add listing</button><button id="listingCancelEdit" type="button" hidden>Cancel</button></div></form>
 <div class="coords"><label>Minimum price<input id="listingMin" type="number" min="0" placeholder="Any"></label><label>Maximum price<input id="listingMax" type="number" min="0" placeholder="Any"></label></div>
 <details class="listingform"><summary>Paste a short list (CSV)</summary><textarea id="listingBulk" placeholder="address,price,beds,description&#10;&quot;123 Main St, Denver, CO&quot;,550000,3,&quot;Corner lot&quot;"></textarea><button id="listingImport" type="button">Import list</button><small>Quote addresses with commas. Locate each entry after importing.</small></details>
 <div class="listingactions"><button id="listingDemo" type="button">5 demo listings</button><button id="listingExport" type="button">Export listings</button></div><div id="listingSummary" class="listingnotice"></div><div id="listingList" class="listinglist"></div><small>Stored on this device. Uses mapped address tags first; optional US Census lookup sends the entered address to the Census Bureau. Census locations are approximate. Manual coordinates work worldwide.</small></section>
 <section class="panel tabpanel" id="panelExport" role="tabpanel" aria-labelledby="tabExport" hidden><div class="sectionhead"><h2>Export</h2><span class="num">03</span></div><div class="row"><button id="glb" disabled class="grow">3D GLB</button><button id="geojson" disabled class="grow">GeoJSON</button></div><div class="row"><button id="png" disabled class="grow">PNG image</button><button id="raw" disabled class="grow">Raw data</button></div><small>GLB uses local coordinates in meters; geometry is simplified, not survey-grade. Data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors (ODbL)</a>.</small></section>
-</aside><main class="main"><div class="quickbar"><button id="nightToggle" class="nightbutton" aria-pressed="false">☾ Night</button><button id="aerialToggle" type="button" aria-pressed="false">Satellite</button><span id="nightReadout" class="nightreadout" hidden>Daylight</span><span class="grow"></span><button id="demo">Load sample</button><button id="full">Fullscreen</button><span class="version">v7.2</span></div>
+</aside><main class="main"><div class="quickbar"><button id="nightToggle" class="nightbutton" aria-pressed="false">☾ Night</button><button id="aerialToggle" type="button" aria-pressed="false">Satellite</button><span id="nightReadout" class="nightreadout" hidden>Daylight</span><span class="grow"></span><button id="demo">Load sample</button><button id="full">Fullscreen</button><span class="version">v7.3</span></div>
 
 
 <div class="scene" id="scene"><div id="viewport"></div><div id="aerialCredit" class="aerialcredit" hidden>Imagery: USGS / USDA NAIP</div><div class="listingtags" id="listingTags"></div><section class="listingcard" id="listingCard" hidden aria-label="Property details"><div class="row"><span class="eyebrow grow" id="listingCardBadge">Property</span><button id="listingClose" class="close" aria-label="Close details">✕</button></div><strong class="listingprice" id="listingCardPrice"></strong><h2 id="listingCardAddress"></h2><p id="listingCardBeds"></p><p id="listingCardDesc"></p><small id="listingCardStatus"></small><button id="listingBook" class="book">Book a Tour</button></section><div class="tourcaption" id="tourCaption" hidden><div class="eyebrow" id="tourStage">Cinematic tour</div><strong id="tourPlace"></strong><span id="tourSub"></span></div><div class="growthcounter" id="growCounter" hidden><div class="eyebrow" id="growPhase">City growth</div><strong id="growCount">0 / 0</strong><small>Buildings raised</small></div><div class="overlay"><div class="eyebrow" id="source">Ready to explore</div><strong id="place">Select an area to begin</strong><div class="note" id="detail">Build from real map data or try the sample scene.</div></div><div class="legend"><span><i class="dot" id="knownDot" style="background:#cbd0d4"></i>Tagged height / levels</span><span><i class="dot" id="guessDot" style="background:#b9c1c8"></i>Estimated height</span><span><i class="dot" style="background:#8aa992"></i>Green space</span><span><i class="dot" style="background:#75a8c7"></i>Water</span></div><div class="hint">Drag to orbit · pinch / scroll to zoom · right drag to pan</div></div>
-<div class="stats"><div class="stat"><strong id="nBuildings">—</strong><span>Building outlines rendered</span></div><div class="stat"><strong id="nRoads">—</strong><span>Road features</span></div><div class="stat"><strong id="nHeight">—</strong><span>Tagged height / levels</span></div><div class="stat"><strong id="nArea">—</strong><span>Area (mi²)</span></div></div><div class="status" id="status" role="status" aria-live="polite">Initializing 3D viewer…</div></main></div>
+<div class="stats"><div class="stat"><strong id="nBuildings">—</strong><span>Building outlines rendered</span></div><div class="stat"><strong id="nRoads">—</strong><span>Road features</span></div><div class="stat"><strong id="nHeight">—</strong><span>Tagged height / levels</span></div><div class="stat"><strong id="nArea">—</strong><span>Area (mi²)</span></div></div><div class="activitydeck" id="activityDeck" hidden><div class="activityrow" id="activitymap" hidden><div class="row"><strong id="activitymapLabel"></strong><output id="activitymapPct"></output></div><progress id="activitymapBar" max="100" aria-label="map progress"></progress><small id="activitymapDetail"></small></div><div class="activityrow" id="activityimagery" hidden><div class="row"><strong id="activityimageryLabel"></strong><output id="activityimageryPct"></output></div><progress id="activityimageryBar" max="100" aria-label="imagery progress"></progress><small id="activityimageryDetail"></small></div><div class="activityrow" id="activitytour" hidden><div class="row"><strong id="activitytourLabel"></strong><output id="activitytourPct"></output></div><progress id="activitytourBar" max="100" aria-label="tour progress"></progress><small id="activitytourDetail"></small></div></div><div class="status" id="status" role="status" aria-live="polite">Initializing 3D viewer…</div></main></div>
 <dialog class="listingdialog" id="listingDialog"><form id="listingRequestForm"><h2>Book a Tour</h2><p id="listingRequestAddress"></p><small>This creates a local request for you to download and share. It does not contact an agent or confirm a booking.</small><label>Name<input id="listingRequestName" required maxlength="120"></label><label>Email<input id="listingRequestEmail" type="email" required maxlength="180"></label><label>Preferred time<input id="listingRequestTime" type="datetime-local" required></label><div class="row"><button type="submit" class="primary grow">Download tour request</button><button type="button" id="listingRequestCancel">Cancel</button></div></form></dialog><script type="module">
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {GLTFExporter} from 'three/addons/exporters/GLTFExporter.js';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 const $=id=>document.getElementById(id);
+function activity(kind,label,value,detail='',state='working'){
+ const row=$('activity'+kind),bar=$('activity'+kind+'Bar');row.hidden=false;row.dataset.state=state;$('activityDeck').hidden=false;$('activity'+kind+'Label').textContent=label;$('activity'+kind+'Detail').textContent=detail;
+ if(value==null){bar.removeAttribute('value');$('activity'+kind+'Pct').textContent='Working…'}else{bar.value=clamp(value,0,100);$('activity'+kind+'Pct').textContent=Math.round(bar.value)+'%'}
+}
+function hideActivity(kind){$('activity'+kind).hidden=true;$('activityDeck').hidden=['map','imagery','tour'].every(k=>$('activity'+k).hidden)}
 const say=(message,error=false)=>{$('status').textContent=message;$('status').classList.toggle('error',error)};
 const num=x=>Number(x), clamp=(x,a,b)=>Math.max(a,Math.min(b,x)), fmt=x=>x.toLocaleString(), R=6371008.8, rad=Math.PI/180;
 const styles={daylight:{known:0xcbd0d4,guess:0xb9c1c8,ground:0xd9dfd8,road:0xf5f4ef,bg:0xe1edf5},atlas:{known:0xe4d4b6,guess:0x8099a8,ground:0xd5d9d2,road:0xf0efea,bg:0xdbe4e9},clay:{known:0xf0ede5,guess:0xc9c9c4,ground:0xaeb6b6,road:0xe0dfd8,bg:0xd2d9dc},night:{known:0x29394f,guess:0x233247,ground:0x202d3b,road:0x3d4c5c,bg:0x09182f}};
 let map,box,marker,renderer,scene,camera,controls,model,groups,materials,active=null,loaded=null,changing=false,viewSpan=1000;
 let mapErrors=[],lastRequested=null;
 let hemiLight,sunLight;
-let aerial={mapStreet:null,mapPhoto:null,mesh:null,controller:null,key:null,mode:"basic",token:0};
+let aerial={mapStreet:null,mapPhoto:null,mesh:null,controller:null,key:null,mode:"basic",token:0,detail:null,detailKey:null,pending:null};
 let listing={items:[],buildings:[],root:null,markers:[],selected:null,edit:null,focus:null,lookupBusy:false,demo:false};
-let flight={running:false,started:0,route:null,roads:[],landmarks:[],options:[],record:null,caption:null,previous:null};
+let flight={preparing:false,prepController:null,elapsed:0,lastFrame:0,renderScale:1,recordFrameAt:0,running:false,started:0,route:null,roads:[],landmarks:[],options:[],record:null,caption:null,previous:null};
 let night={amount:0,target:0,from:0,started:0,dayStyle:"daylight",effects:null,buildingData:[],roadData:[],adaptive:1,lastFrame:0,slow:0,fast:0,lastReadout:""};
 let growth={batches:[],entries:[],roads:null,mainVertices:0,totalRoadVertices:0,state:"idle",elapsed:0,last:0,total:0,completed:0};
 function coords(){const lat=num($('lat').value),lon=num($('lon').value),size=num($('size').value);if(!$('lat').value.trim()||!$('lon').value.trim()||!Number.isFinite(lat)||!Number.isFinite(lon)||Math.abs(lat)>80||Math.abs(lon)>178||!Number.isFinite(size)||size<.25||size>2)throw Error('Enter latitude −80 to 80, longitude −178 to 178, and a valid area.');return {lat,lon,size}}
@@ -86,9 +93,9 @@ function setCenter(lat,lon,zoom){if(!Number.isFinite(lat)||!Number.isFinite(lon)
 function initMap(){if(!window.L){say('2D map library unavailable; enter coordinates manually.',true);return}map=L.map('map',{worldCopyJump:false,maxBounds:[[-80,-178],[80,178]],maxBoundsViscosity:1}).setView([39.5186,-104.7614],13);
 aerial.mapStreet=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);aerial.mapPhoto=L.tileLayer('https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}',{maxNativeZoom:16,maxZoom:19,attribution:'Imagery: <a href="https://www.usgs.gov/programs/national-geospatial-program/national-map">USGS / USDA</a>'});applyMapBasemap();
 box=L.rectangle([[0,0],[0,0]],{color:'#32668d',weight:2,fillOpacity:.10,interactive:false}).addTo(map);marker=L.circleMarker([39.5186,-104.7614],{radius:5,color:'#234966',fillColor:'#fff',fillOpacity:1,interactive:false}).addTo(map);selection();map.on('moveend',()=>{if(changing)return;const c=map.getCenter();$('lat').value=c.lat.toFixed(6);$('lon').value=c.lng.toFixed(6);$('preset').value='custom';selection()});map.on('click',e=>setCenter(e.latlng.lat,e.latlng.lng));}
-function init3D(){renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.65));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.domElement.tabIndex=0;$('viewport').append(renderer.domElement);scene=new THREE.Scene();scene.background=new THREE.Color(styles[$('style').value].bg);camera=new THREE.PerspectiveCamera(45,1,.5,100000);controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.maxPolarAngle=Math.PI*.49;controls.minDistance=12;controls.maxDistance=25000;controls.autoRotateSpeed=.7;hemiLight=new THREE.HemisphereLight(0xffffff,0x9daab5,1.65);scene.add(hemiLight);sunLight=new THREE.DirectionalLight(0xfff5e8,1.65);sunLight.position.set(-700,1200,500);scene.add(sunLight);model=new THREE.Group();scene.add(model);const resize=()=>{const w=$('viewport').clientWidth,h=$('viewport').clientHeight;if(w&&h){renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}};new ResizeObserver(resize).observe($('viewport'));resize();view('iso');renderer.setAnimationLoop(()=>{const now=performance.now();tickGrowth(now);tickNight(now);if(flight.running)tickTour(now);else if(listing.focus)tickListingFocus(now);else controls.update();renderer.render(scene,camera);tickListingTags();captureTourFrame();if(flight.running&&flight.finished)endTour(true)})}
-function view(type){if(!camera)return;cancelListingFocus();if(flight.running)endTour(false);const s=viewSpan,aspect=camera.aspect||1,dist=s*Math.max(1,1/aspect);controls.target.set(0,0,0);if(type==='top')camera.position.set(0,dist*1.5,.01);else if(type==='street')camera.position.set(dist*.78,dist*.29,dist*.94);else camera.position.set(dist*.88,dist*.92,dist*.88);controls.update()}
-function clearModel(){clearAerialSurface();clearListingScene();resetTour();clearNightEffects();resetGrowth();for(const obj of [...model.children]){obj.traverse(o=>{o.geometry?.dispose();if(o.material){for(const m of [].concat(o.material))m.dispose()}});model.remove(obj)}groups={};materials={}}
+function init3D(){renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.domElement.tabIndex=0;$('viewport').append(renderer.domElement);scene=new THREE.Scene();scene.background=new THREE.Color(styles[$('style').value].bg);camera=new THREE.PerspectiveCamera(45,1,1.5,16000);controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.maxPolarAngle=Math.PI*.49;controls.minDistance=12;controls.maxDistance=25000;controls.autoRotateSpeed=.7;hemiLight=new THREE.HemisphereLight(0xffffff,0x9daab5,1.65);scene.add(hemiLight);sunLight=new THREE.DirectionalLight(0xfff5e8,1.65);sunLight.position.set(-700,1200,500);scene.add(sunLight);model=new THREE.Group();scene.add(model);const resize=()=>{const w=$('viewport').clientWidth,h=$('viewport').clientHeight;if(w&&h){renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}};new ResizeObserver(resize).observe($('viewport'));resize();view('iso');renderer.setAnimationLoop(()=>{const now=performance.now();tickGrowth(now);tickNight(now);if(flight.running)tickTour(now);else if(listing.focus)tickListingFocus(now);else controls.update();updateDetailVisibility();renderer.render(scene,camera);tickListingTags();captureTourFrame(now);if(flight.running&&flight.finished)endTour(true)})}
+function view(type){if(!camera)return;cancelTourPreparation();cancelListingFocus();if(flight.running)endTour(false);const s=viewSpan,aspect=camera.aspect||1,dist=s*Math.max(1,1/aspect);controls.target.set(0,0,0);if(type==='top')camera.position.set(0,dist*1.5,.01);else if(type==='street')camera.position.set(dist*.78,dist*.29,dist*.94);else camera.position.set(dist*.88,dist*.92,dist*.88);controls.update()}
+function clearModel(){cancelTourPreparation();clearAerialSurface();clearListingScene();resetTour();clearNightEffects();resetGrowth();for(const obj of [...model.children]){obj.traverse(o=>{o.geometry?.dispose();if(o.material){for(const m of [].concat(o.material))m.dispose()}});model.remove(obj)}groups={};materials={}}
 function mat(c){return new THREE.MeshStandardMaterial({color:c,roughness:.92,metalness:0,side:THREE.DoubleSide})}
 function project(p,c){return [(p[0]-c.lon)*rad*R*Math.cos(c.lat*rad),(p[1]-c.lat)*rad*R]}
 function validRing(r){return Array.isArray(r)&&r.length>=4&&r.every(p=>Array.isArray(p)&&p.length>=2&&Number.isFinite(p[0])&&Number.isFinite(p[1]))}
@@ -159,7 +166,7 @@ function paintGrowth(elapsed){
  $('growProgress').value=g.elapsed/1000;$('growTime').textContent=(g.elapsed/1000).toFixed(1)+' / 10 s';$('growCount').textContent=fmt(g.completed)+' / '+fmt(g.total);$('growPhase').textContent=g.elapsed<GROW_ROADS?'Drawing roads':g.elapsed<GROW_DURATION?'Raising buildings':'City complete';
 }
 function startGrowth(){
- revealCity();cancelListingFocus();closeListingCard();
+ if(active)return;cancelTourPreparation();revealCity();cancelListingFocus();closeListingCard();
  if(flight.running)endTour(false);
  const g=growth;if(!g.total&&!g.totalRoadVertices)return;
  if(g.roads)g.roads.setDrawRange(0,0);
@@ -183,11 +190,15 @@ $('growPlay').onclick=()=>{
 };
 $('growReplay').onclick=startGrowth;$('growFinish').onclick=finishGrowth;
 
-function draw(data,c,source,raw){if(!renderer)throw Error('WebGL is unavailable on this device.');if(!Array.isArray(data?.features))throw Error('Invalid feature collection.');if(data.features.length>35000)throw Error('Too many features for this browser. Choose a smaller area.');clearModel();const buckets={known:[],guess:[],roads:[],parks:[],water:[]},counts={buildings:0,features:0,roads:0,known:0,height:0,levels:0,estimated:0};let skipped=0;for(const f of data.features){const t=f.properties?.tags||f.properties||{},g=f.geometry;if(!g)continue;const k=type(t);if(!k)continue;if(t._label_only){const ls=g.type==='LineString'?[g.coordinates]:g.type==='MultiLineString'?g.coordinates:[];recordTourRoad(ls,c,t);continue}const polys=g.type==='Polygon'?[g.coordinates]:g.type==='MultiPolygon'?g.coordinates:[],lines=g.type==='LineString'?[g.coordinates]:g.type==='MultiLineString'?g.coordinates:[];try{if(k==='building'&&polys.length){const h=height(t);let n=0;for(const p of polys){const geo=polyGeom(p,c,h.h,h.min);if(append(buckets[h.known?'known':'guess'],geo)){n++;recordNightBuilding(p,c,h,geo);recordTourLandmark(p,c,t,h);recordListingBuilding(p,c,h,t)}}if(n){counts.features++;counts.buildings+=n;counts[h.source]+=n;if(h.known)counts.known+=n}}else if(k==='roads'&&lines.length){const geo=roadGeom(lines,c,t);if(geo){geo.userData.priority=roadPriority(t);if(append(buckets.roads,geo)){counts.roads++;recordTourRoad(lines,c,t);if(geo.userData.priority===0)recordNightRoad(lines,c,t)}}}else if(k==='parks'||k==='water'){for(const p of polys){append(buckets[k],polyGeom(p,c,0,k==='parks'?.03:.06));recordTourLandmark(p,c,t,{h:0,min:0})}}}catch{skipped++}}
+function* drawSteps(data,c,source,raw){if(!renderer)throw Error('WebGL is unavailable on this device.');if(!Array.isArray(data?.features))throw Error('Invalid feature collection.');if(data.features.length>35000)throw Error('Too many features for this browser. Choose a smaller area.');clearModel();loaded=null;const buckets={known:[],guess:[],roads:[],parks:[],water:[]},counts={buildings:0,features:0,roads:0,known:0,height:0,levels:0,estimated:0};let skipped=0,processed=0;for(const f of data.features){if(processed++%150===0)yield {value:65+24*processed/Math.max(1,data.features.length),detail:"Building geometry · "+Math.min(processed,data.features.length)+" / "+data.features.length+" features"};const t=f.properties?.tags||f.properties||{},g=f.geometry;if(!g)continue;const k=type(t);if(!k)continue;if(t._label_only){const ls=g.type==='LineString'?[g.coordinates]:g.type==='MultiLineString'?g.coordinates:[];recordTourRoad(ls,c,t);continue}const polys=g.type==='Polygon'?[g.coordinates]:g.type==='MultiPolygon'?g.coordinates:[],lines=g.type==='LineString'?[g.coordinates]:g.type==='MultiLineString'?g.coordinates:[];try{if(k==='building'&&polys.length){const h=height(t);let n=0;for(const p of polys){const geo=polyGeom(p,c,h.h,h.min);if(append(buckets[h.known?'known':'guess'],geo)){n++;recordNightBuilding(p,c,h,geo);recordTourLandmark(p,c,t,h);recordListingBuilding(p,c,h,t)}}if(n){counts.features++;counts.buildings+=n;counts[h.source]+=n;if(h.known)counts.known+=n}}else if(k==='roads'&&lines.length){const geo=roadGeom(lines,c,t);if(geo){geo.userData.priority=roadPriority(t);if(append(buckets.roads,geo)){counts.roads++;recordTourRoad(lines,c,t);if(geo.userData.priority===0)recordNightRoad(lines,c,t)}}}else if(k==='parks'||k==='water'){for(const p of polys){append(buckets[k],polyGeom(p,c,0,k==='parks'?.03:.06));recordTourLandmark(p,c,t,{h:0,min:0})}}}catch{skipped++}}
 const palette=styles[$('style').value];for(const k of ['buildings','roads','parks','water']){groups[k]=new THREE.Group();groups[k].name=k;model.add(groups[k])}
-for(const k of ['known','guess','roads','parks','water']){const col=palette[k]??(k==='parks'?0x8aa992:0x75a8c7);if(buckets[k].length)meshBatch(k,buckets[k],col,groups[k==='known'||k==='guess'?'buildings':k])}
-const span=c.size*1609.344;const base=new THREE.Mesh(new THREE.BoxGeometry(span,2,span),mat(palette.ground));base.position.y=-1;base.name='Ground';materials.ground=base.material;model.add(base);
-prepareGrowth();viewSpan=span;loaded={data,raw,c,source};void updateAerialSurface();refreshListings();prepareTour();if(night.target||night.amount>0)buildNightEffects();for(const id of ['glb','geojson','png','raw'])$(id).disabled=false;for(const id of ['buildings','roads','parks','water'])groups[id].visible=$(id).checked;applyHeight();applyStyle();view('iso');$('nBuildings').textContent=fmt(counts.buildings);$('nRoads').textContent=fmt(counts.roads);$('nHeight').textContent=counts.buildings?Math.round(100*counts.known/counts.buildings)+'%':'—';$('nArea').textContent=(c.size*c.size).toFixed(2);$('source').textContent=source;$('place').textContent=c.lat.toFixed(4)+'°, '+c.lon.toFixed(4)+'°';$('detail').textContent=c.size+' × '+c.size+' mi · '+fmt(counts.buildings)+' building outlines';say(counts.buildings||counts.roads?'Built '+fmt(counts.buildings)+' building outlines from '+fmt(counts.features)+' building features: '+fmt(counts.height)+' explicit heights, '+fmt(counts.levels)+' tagged floor counts, '+fmt(counts.estimated)+' estimated. '+(skipped?skipped+' malformed features skipped. ':'')+'Height estimates are approximate.':'No supported building or road features found. Try another area or import a different file.',!counts.buildings&&!counts.roads)}
+for(const [i,k] of ['known','guess','roads','parks','water'].entries()){yield {value:89+i,detail:'Combining '+k+' geometry'};const col=palette[k]??(k==='parks'?0x8aa992:0x75a8c7);if(buckets[k].length)meshBatch(k,buckets[k],col,groups[k==='known'||k==='guess'?'buildings':k])}
+const span=c.size*1609.344;const base=new THREE.Mesh(new THREE.BoxGeometry(span,2,span),mat(palette.ground));base.position.y=-1.35;base.name='Ground';materials.ground=base.material;model.add(base);
+yield {value:96,detail:'Preparing camera routes and property markers'};prepareGrowth();viewSpan=span;loaded={data,raw,c,source};startAerialLoad();refreshListings();prepareTour();if(night.target||night.amount>0)buildNightEffects();for(const id of ['glb','geojson','png','raw'])$(id).disabled=false;for(const id of ['buildings','roads','parks','water'])groups[id].visible=$(id).checked;applyHeight();applyStyle();view('iso');$('nBuildings').textContent=fmt(counts.buildings);$('nRoads').textContent=fmt(counts.roads);$('nHeight').textContent=counts.buildings?Math.round(100*counts.known/counts.buildings)+'%':'—';$('nArea').textContent=(c.size*c.size).toFixed(2);$('source').textContent=source;$('place').textContent=c.lat.toFixed(4)+'°, '+c.lon.toFixed(4)+'°';$('detail').textContent=c.size+' × '+c.size+' mi · '+fmt(counts.buildings)+' building outlines';say(counts.buildings||counts.roads?'Built '+fmt(counts.buildings)+' building outlines from '+fmt(counts.features)+' building features: '+fmt(counts.height)+' explicit heights, '+fmt(counts.levels)+' tagged floor counts, '+fmt(counts.estimated)+' estimated. '+(skipped?skipped+' malformed features skipped. ':'')+'Height estimates are approximate.':'No supported building or road features found. Try another area or import a different file.',!counts.buildings&&!counts.roads)}
+function draw(data,c,source,raw){for(const _ of drawSteps(data,c,source,raw)){}}
+async function drawAsync(data,c,source,raw,signal){
+ const it=drawSteps(data,c,source,raw);try{for(const p of it){abortCheck(signal);activity('map','Building 3D city',p.value,p.detail);await new Promise(r=>setTimeout(r,0));abortCheck(signal)}}catch(e){it.return?.();clearModel();loaded=null;for(const id of ['glb','geojson','png','raw'])$(id).disabled=true;throw e}
+}
 function applyHeight(){const h=num($('height').value);$('heightLabel').textContent=h.toFixed(1)+'×';if(groups?.buildings)groups.buildings.scale.y=h;if(night.effects)night.effects.buildings.scale.y=h;if(listing.root)listing.root.scale.y=h}
 const NIGHT_MS=3000;
 const nightColorA=new THREE.Color(),nightColorB=new THREE.Color(),nightPink=new THREE.Color(0xe6a9bb);
@@ -415,7 +426,7 @@ function chooseTourRoutes(roads,span){
  }return results.sort((a,b)=>b.score-a.score)
 }
 function resetTour(){
- if(flight.running)endTour(false);
+ cancelTourPreparation();$('tourProgress').value=0; if(flight.running)endTour(false);
  flight.roads=[];flight.landmarks=[];flight.options=[];flight.route=null;
  $('tourDestination').replaceChildren(new Option('Automatic route','auto'));$('tourDestination').disabled=true;$('tourPlay').disabled=true;$('tourRecord').disabled=true;$('tourStop').disabled=true;$('tourTime').textContent='20 s flight';$('tourCaption').hidden=true
 }
@@ -447,44 +458,55 @@ function tourPose(route,t,span,maxHeight=0){
  const wide=Math.max(span*.62,120,maxHeight*1.35+30),high=Math.max(span*.86,180,maxHeight*1.6+60),clear=Math.max(span*.18,80,maxHeight+35);
  const start=route?sampleRoute(route,0):[0,0],end=route?sampleRoute(route,route.length):[0,0],dir=route?tourDirection(route,0):[0,1],endDir=route?tourDirection(route,route.length):dir;
  const lerp3=(a,b,p)=>a.map((v,i)=>v+(b[i]-v)*p);
- const streetY=4.5;
+ const streetY=route?.streetY||4.5;
  const A={pos:[-wide,high,wide],look:[0,0,0]},B={pos:[start[0],clear,start[1]],look:[start[0]+dir[0]*35,2,start[1]+dir[1]*35]},C={pos:[start[0],streetY,start[1]],look:[start[0]+dir[0]*35,streetY,start[1]+dir[1]*35]},D={pos:[end[0],streetY,end[1]],look:[end[0]+endDir[0]*35,streetY,end[1]+endDir[1]*35]},E={pos:[end[0],clear,end[1]],look:[end[0]+endDir[0]*35,2,end[1]+endDir[1]*35]},F={pos:[wide,high,wide*.8],look:[0,0,0]};
  const blend=(a,b,p)=>({pos:lerp3(a.pos,b.pos,p),look:lerp3(a.look,b.look,p)});
  if(!route){const a=t/20*Math.PI*.75;return {pos:[Math.sin(a)*wide,high*(.65+.35*Math.cos(a*2)),Math.cos(a)*wide],look:[0,0,0],stage:'Aerial overview',distance:0}}
  if(t<=4)return {...blend(A,B,tourSmooth(t/4)),stage:'Approaching the city',distance:0};
  if(t<=8)return {...blend(B,C,tourSmooth((t-4)/4)),stage:'Descending to street level',distance:0};
- if(t<=16){const d=route.length*tourSmooth((t-8)/8),p=smoothStreetPoint(route,d),v=tourDirection(route,d);return {pos:[p[0],streetY,p[1]],look:[p[0]+v[0]*35,streetY,p[1]+v[1]*35],stage:'Street-level flythrough',distance:d}}
+ if(t<=16){const d=route.length*tourSmooth((t-8)/8),p=smoothStreetPoint(route,d),v=tourDirection(route,d);return {pos:[p[0],streetY,p[1]],look:[p[0]+v[0]*35,streetY,p[1]+v[1]*35],stage:streetY>12?'Elevated street flythrough':'Street-level flythrough',distance:d}}
  if(t<=18)return {...blend(D,E,tourSmooth((t-16)/2)),stage:'Rising above the skyline',distance:route.length};
  return {...blend(E,F,tourSmooth((t-18)/2)),stage:'Final panoramic view',distance:route.length}
 }
 function captionForTour(pose,route){
  const place=route?route.name:'Selected map area';let sub=route?(Math.round(pose.distance)+' / '+Math.round(route.length)+' m along mapped street'):'No suitable mapped road · aerial tour';
  if(route?.landmark)sub='Near '+route.landmark+' · '+sub;
- else if(route&&pose.stage==='Street-level flythrough'){let closest=null,d=100;for(const l of flight.landmarks){const x=dist2(l.point,[pose.pos[0],pose.pos[2]]);if(x<d){d=x;closest=l}}if(closest)sub='Passing '+closest.name+' · '+sub}
+ else if(route&&pose.stage.includes('flythrough')){let closest=null,d=100;for(const l of flight.landmarks){const x=dist2(l.point,[pose.pos[0],pose.pos[2]]);if(x<d){d=x;closest=l}}if(closest)sub='Passing '+closest.name+' · '+sub}
  return {stage:pose.stage,place,sub}
 }
 function applyTourCaption(c){flight.caption=c;$('tourStage').textContent=c.stage;$('tourPlace').textContent=c.place;$('tourSub').textContent=c.sub}
 function tickTour(now){
- const t=clamp((now-flight.started)/1000,0,20),pose=tourPose(flight.route,t,viewSpan,flight.maxHeight);
+ const dt=flight.lastFrame?Math.min(100,Math.max(0,now-flight.lastFrame)):0;flight.lastFrame=now;flight.elapsed+=dt;const t=clamp(flight.elapsed/1000,0,20),pose=tourPose(flight.route,t,viewSpan,flight.maxHeight);
  camera.position.set(...pose.pos);const look=new THREE.Vector3(...pose.look);camera.lookAt(look);controls.target.copy(look);
- applyTourCaption(captionForTour(pose,flight.route));$('tourTime').textContent=t.toFixed(1)+' / 20 s';if(t>=20)flight.finished=true
+ if(!flight.captionAt||now-flight.captionAt>120||t>=20){flight.captionAt=now;applyTourCaption(captionForTour(pose,flight.route));$('tourTime').textContent=t.toFixed(1)+' / 20 s';$('tourProgress').value=t;activity('tour',flight.record?'Recording flight':'Flying through city',t*5,pose.stage+' · '+t.toFixed(1)+' / 20 s')}if(t>=20)flight.finished=true
 }
-function beginTour(record=false){
- if(!loaded||!camera||flight.running||flight.record)return;
+async function beginTour(record=false){
+ if(!loaded||!camera||active||flight.running||flight.preparing||flight.record)return;
  cancelListingFocus();closeListingCard();
  if(growth.state==='playing'||growth.state==='paused')finishGrowth();
- flight.route=selectedTour();flight.finished=false;flight.maxHeight=night.buildingData.reduce((m,b)=>Math.max(m,b.top),0)*num($('height').value);
- flight.previous={enabled:controls.enabled,auto:controls.autoRotate};controls.enabled=false;controls.autoRotate=false;flight.running=true;
+ flight.route=safeTourRoute(selectedTour());flight.finished=false;flight.maxHeight=night.buildingData.reduce((m,b)=>Math.max(m,b.top),0)*num($('height').value);
+ flight.preparing=true;const prep=new AbortController();flight.prepController=prep;flight.prepModel=loaded;
+ $('tourPlay').disabled=true;$('tourDestination').disabled=true;$('tourRecord').disabled=true;$('tourStop').disabled=false;$('tourProgress').value=0;$('tourTime').textContent='Preparing flight…';
+ activity('tour','Preparing cinematic flight',null,'Checking camera clearance and imagery');
+ try{if(aerial.mode==='aerial'&&aerialCoverage(loaded.c)&&!loaded.source.startsWith('Synthetic')){
+   if(aerial.pending)await aerial.pending;
+   if(prep.signal.aborted||flight.prepModel!==loaded)return;
+   if(flight.route&&$('tourQuality').value==='auto')await prepareTourDetail(flight.route,prep.signal);
+  }
+ }catch(e){if(!prep.signal.aborted){activity('imagery','Detail imagery unavailable',0,e.message+' · using overview','error')}}
+ if(prep.signal.aborted||flight.prepModel!==loaded)return;
+ flight.preparing=false;flight.prepController=null;flight.elapsed=0;flight.lastFrame=0;flight.captionAt=0;flight.recordFrameAt=0;
+ flight.previous={enabled:controls.enabled,auto:controls.autoRotate,ratio:renderer.getPixelRatio()};controls.enabled=false;controls.autoRotate=false;flight.running=true;
  $('scene').classList.add('touring');$('tourCaption').hidden=false;$('tourPlay').disabled=true;$('tourDestination').disabled=true;$('tourRecord').disabled=true;$('tourStop').disabled=false;
- flight.started=performance.now();tickTour(flight.started);renderer.render(scene,camera);
- if(record){try{startTourRecording();flight.started=performance.now()}catch(e){endTour(false);say('Recording could not start: '+e.message,true);return}}
+ flight.started=performance.now();flight.lastFrame=flight.started;tickTour(flight.started);renderer.render(scene,camera);
+ if(record){try{startTourRecording();flight.started=performance.now();flight.lastFrame=flight.started}catch(e){endTour(false);say('Recording could not start: '+e.message,true);return}}
  revealCity();say(record?'Recording 20-second cinematic tour…':'Playing 20-second cinematic tour…');
 }
 function endTour(completed){
- if(!flight.running)return;
+ if(flight.preparing){cancelTourPreparation();return}if(!flight.running)return;
  flight.running=false;flight.finished=false;$('scene').classList.remove('touring');$('tourCaption').hidden=true;
- controls.enabled=flight.previous?.enabled??true;controls.autoRotate=$('spin').checked;controls.update();
- $('tourPlay').disabled=false;$('tourDestination').disabled=!flight.options.length;$('tourStop').disabled=true;$('tourRecord').disabled=!!flight.record||!canRecordTour();$('tourTime').textContent=completed?'Tour complete':'Tour stopped';
+ controls.enabled=flight.previous?.enabled??true;controls.autoRotate=$('spin').checked;controls.update();if(flight.previous?.ratio&&renderer.getPixelRatio()!==flight.previous.ratio)renderer.setPixelRatio(flight.previous.ratio);
+ $('tourPlay').disabled=false;$('tourDestination').disabled=!flight.options.length;$('tourStop').disabled=true;$('tourRecord').disabled=!!flight.record||!canRecordTour();$('tourTime').textContent=completed?'Tour complete':'Tour stopped';activity('tour',completed?'Tour complete':'Tour stopped',completed?100:flight.elapsed/200,flight.record?'Finishing video file…':'Camera control restored',completed?'done':'working');
  if(flight.record){flight.record.complete=completed;if(flight.record.recorder.state!=='inactive')flight.record.recorder.stop()}
  else say(completed?'Cinematic tour complete.':'Cinematic tour stopped.')
 }
@@ -499,20 +521,20 @@ function startTourRecording(){
  cv.width=Math.max(2,Math.floor(src.width*ratio/2)*2);cv.height=Math.max(2,Math.floor(src.height*ratio/2)*2);
  const ctx=cv.getContext('2d',{alpha:false});if(!ctx)throw Error('Recording canvas unavailable.');
  const stream=cv.captureStream(30),mime=pickVideoType();let recorder;
- try{recorder=new MediaRecorder(stream,{...(mime?{mimeType:mime}:{}),videoBitsPerSecond:6500000})}catch(e){try{recorder=new MediaRecorder(stream,mime?{mimeType:mime}:{})}catch(err){stream.getTracks().forEach(t=>t.stop());throw err}}
+ try{recorder=new MediaRecorder(stream,{...(mime?{mimeType:mime}:{}),videoBitsPerSecond:12000000})}catch(e){try{recorder=new MediaRecorder(stream,mime?{mimeType:mime}:{})}catch(err){stream.getTracks().forEach(t=>t.stop());throw err}}
  const rec={cv,ctx,stream,recorder,chunks:[],name:stem(),complete:false,source:loaded.source,error:false,imagery:false};flight.record=rec;
  recorder.ondataavailable=e=>{if(e.data.size)rec.chunks.push(e.data)};
  recorder.onerror=e=>{rec.error=true;if(flight.running)endTour(false);say('Video recording failed: '+(e.error?.message||'browser error'),true)};
  recorder.onstop=()=>{stream.getTracks().forEach(t=>t.stop());if(flight.record===rec)flight.record=null;$('tourRecord').setAttribute('aria-pressed','false');$('tourRecord').textContent='● Record';$('tourRecord').disabled=!loaded||!canRecordTour()||flight.running;
-  if(rec.error||!rec.chunks.length){say('No video was recorded.',true);return}
+  if(rec.error||!rec.chunks.length){activity('tour','Recording failed',0,'No video was recorded','error');say('No video was recorded.',true);return}
   const type=recorder.mimeType||rec.chunks[0].type||mime||'video/webm',ext=/mp4/i.test(type)?'mp4':'webm';
-  download(rec.name+'-tour'+(rec.complete?'':'-partial')+'.'+ext,new Blob(rec.chunks,{type}));say((rec.complete?'Tour':'Partial tour')+' video saved as '+ext.toUpperCase()+'.')
+  const blob=new Blob(rec.chunks,{type});download(rec.name+'-tour'+(rec.complete?'':'-partial')+'.'+ext,blob);activity('tour','Video saved',100,(blob.size/1048576).toFixed(1)+' MB · '+ext.toUpperCase(),'done');say((rec.complete?'Tour':'Partial tour')+' video saved as '+ext.toUpperCase()+'.')
  };
  $('tourRecord').setAttribute('aria-pressed','true');$('tourRecord').textContent='● Recording';captureTourFrame();
  try{recorder.start(1000)}catch(e){stream.getTracks().forEach(t=>t.stop());flight.record=null;$('tourRecord').setAttribute('aria-pressed','false');$('tourRecord').textContent='● Record';throw e}
 }
-function captureTourFrame(){
- const rec=flight.record;if(!rec||!flight.running)return;const {ctx,cv}=rec,src=renderer.domElement,w=cv.width,h=cv.height;
+function captureTourFrame(now=performance.now()){
+ const rec=flight.record;if(!rec||!flight.running)return;if(flight.recordFrameAt&&now-flight.recordFrameAt<32&&!flight.finished)return;flight.recordFrameAt=now;const {ctx,cv}=rec,src=renderer.domElement,w=cv.width,h=cv.height;
  ctx.fillStyle='#09182f';ctx.fillRect(0,0,w,h);const scale=Math.min(w/src.width,h/src.height),dw=src.width*scale,dh=src.height*scale;ctx.drawImage(src,(w-dw)/2,(h-dh)/2,dw,dh);
  if(aerial.mesh?.visible)rec.imagery=true;const c=flight.caption;if(!c)return;const size=Math.max(12,Math.min(24,w/43)),pad=size*.7,boxH=size*3.45,by=h-boxH-size*.9,bw=Math.min(w*.92,Math.max(w*.48,300)),bx=(w-bw)/2;
  ctx.fillStyle='rgba(15,28,45,.87)';ctx.fillRect(bx,by,bw,boxH);ctx.textAlign='center';ctx.textBaseline='top';ctx.fillStyle='#b9d1e5';ctx.font='600 '+Math.round(size*.58)+'px system-ui';ctx.fillText(c.stage.toUpperCase(),w/2,by+pad,bw-12);
@@ -614,7 +636,7 @@ function tickListingTags(){
 function showListingCard(item){listing.selected=item.id;$('listingCardBadge').textContent=item.demo?'DEMO · not for sale':'Property listing';$('listingCardPrice').textContent=usd.format(item.price);$('listingCardAddress').textContent=item.address;$('listingCardBeds').textContent=item.beds+' bedroom'+(item.beds===1?'':'s');$('listingCardDesc').textContent=item.desc||'No description provided.';$('listingCardStatus').textContent=listingStatus(item);$('listingCard').hidden=false}
 function closeListingCard(){listing.selected=null;$('listingCard').hidden=true}
 function cancelListingFocus(){if(!listing.focus)return;listing.focus=null;if(controls){controls.enabled=true;controls.autoRotate=$('spin').checked}}
-function focusListing(id){const item=listing.items.find(i=>i.id===id);if(!item?.resolved?.point||!camera)return;
+function focusListing(id){if(active)return;cancelTourPreparation();const item=listing.items.find(i=>i.id===id);if(!item?.resolved?.point||!camera)return;
  if(flight.running)endTour(false);if(growth.state==='playing'||growth.state==='paused')finishGrowth();cancelListingFocus();
  $('listingVisible').checked=true;$('buildings').checked=true;if(groups?.buildings)groups.buildings.visible=true;
  const b=item.resolved.building&&(item.resolved.exact||$('listingApprox').checked)?item.resolved.building:null,point=b?b.center:item.resolved.point;const top=b?(b.h.min+b.h.h)*num($('height').value):0,wide=b?Math.max(b.box[2]-b.box[0],b.box[3]-b.box[1]):14,d=Math.max(30,wide*2.6,top*1.4);const target=new THREE.Vector3(point[0],top*.45,point[1]);const end=new THREE.Vector3(point[0]+d*.75,top*.65+d*.7,point[1]+d*.9);
@@ -667,13 +689,13 @@ const BASE_EXPORT='https://basemap.nationalmap.gov/arcgis/rest/services/USGSImag
 function aerialCoverage(c){const b=bounds(c);return b[0]>=24&&b[2]<=50&&b[1]>=-125&&b[3]<=-66}
 function aerialParameters(c,resolution){const b=bounds(c);return {bbox:[b[1],b[0],b[3],b[2]].map(v=>v.toFixed(8)).join(','),bboxSR:'4326',imageSR:'4326',size:resolution+','+resolution,format:'jpg',adjustAspectRatio:'false',f:'image'}}
 function applyMapBasemap(){if(!map||!aerial.mapStreet||!aerial.mapPhoto)return;const photo=$('mapBasemap').value==='aerial';const old=photo?aerial.mapStreet:aerial.mapPhoto,next=photo?aerial.mapPhoto:aerial.mapStreet;if(map.hasLayer(old))map.removeLayer(old);if(!map.hasLayer(next))next.addTo(map)}
-function clearAerialSurface(){aerial.token++;aerial.controller?.abort();aerial.controller=null;if(aerial.mesh){aerial.mesh.removeFromParent();aerial.mesh.geometry.dispose();aerial.mesh.material.map?.dispose();aerial.mesh.material.dispose()}aerial.mesh=null;aerial.key=null;$('aerialCredit').hidden=true}
+function clearAerialSurface(){clearTourDetail();aerial.token++;aerial.controller?.abort();aerial.controller=null;if(aerial.mesh){aerial.mesh.removeFromParent();aerial.mesh.geometry.dispose();aerial.mesh.material.map?.dispose();aerial.mesh.material.dispose()}aerial.mesh=null;aerial.key=null;$('aerialCredit').hidden=true}
 function syncAerialLayers(){
  const photo=!!aerial.mesh&&aerial.mode==='aerial',buildingPhase=growth.state==='playing'||growth.state==='paused',overlays=!photo||$('aerialOverlays').checked||buildingPhase;
  for(const id of ['buildings','roads','parks','water'])if(groups?.[id])groups[id].visible=$(id).checked&&(id==='buildings'||overlays);
  if(aerial.mesh)aerial.mesh.visible=photo;$('aerialCredit').hidden=!photo
 }
-function updateAerialLighting(){if(aerial.mesh){const brightness=1-.72*night.amount;aerial.mesh.material.color.setRGB(brightness,brightness,brightness)}}
+function updateAerialLighting(){const brightness=1-.72*night.amount;for(const mesh of [aerial.mesh,aerial.detail])if(mesh)mesh.material.color.setRGB(brightness,brightness,brightness)}
 function aerialStatus(message,retry=false){$('aerialStatus').textContent=message;$('aerialRetry').hidden=!retry}
 async function fetchAerialBlob(url,signal,ms=24000){
  const ctl=new AbortController(),abort=()=>ctl.abort(),timer=setTimeout(abort,ms);signal.addEventListener('abort',abort,{once:true});if(signal.aborted)ctl.abort();
@@ -683,25 +705,74 @@ async function decodeAerialImage(blob){
  const url=URL.createObjectURL(blob);
  try{return await new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=()=>reject(Error('Imagery could not be decoded'));im.src=url})}finally{URL.revokeObjectURL(url)}
 }
+function startAerialLoad(force=false){const p=updateAerialSurface(force);aerial.pending=p;void p.finally(()=>{if(aerial.pending===p)aerial.pending=null});return p}
 async function updateAerialSurface(force=false){
- if(aerial.mode!=='aerial'){aerial.token++;aerial.controller?.abort();aerial.controller=null;syncAerialLayers();aerialStatus('Basic vector ground.');return}
+ if(aerial.mode!=='aerial'){cancelTourPreparation();clearTourDetail();hideActivity('imagery');aerial.token++;aerial.controller?.abort();aerial.controller=null;syncAerialLayers();aerialStatus('Basic vector ground.');return}
  if(!loaded){aerialStatus('Select an area and build the city first.');return}
  if(loaded.source.startsWith('Synthetic')){aerialStatus('Imagery is only available for real-world maps.');return}
  const c=loaded.c;if(!aerialCoverage(c)){aerialStatus('High-resolution 3D imagery is currently supported in the contiguous U.S. only.');return}
  const resolution=Number($('aerialQuality').value)===2048?2048:1024,key=[c.lat,c.lon,c.size,resolution].join(':');
  if(!force&&aerial.key===key&&aerial.mesh){syncAerialLayers();aerialStatus('Aerial imagery active · USGS / USDA.');return}
- clearAerialSurface();syncAerialLayers();const token=aerial.token,ctl=new AbortController();aerial.controller=ctl;aerialStatus('Loading real aerial photography…');
+ clearAerialSurface();syncAerialLayers();const token=aerial.token,ctl=new AbortController();aerial.controller=ctl;aerialStatus('Loading real aerial photography…');activity('imagery','Loading overview imagery',null,resolution+' × '+resolution+' requested');
  try{
   const params=aerialParameters(c,resolution),primary=new URL(NAIP_EXPORT);primary.search=new URLSearchParams(params);
   let blob;try{blob=await fetchAerialBlob(primary,ctl.signal)}catch(e){if(ctl.signal.aborted)throw e;aerialStatus('Trying same-origin imagery backup…');const proxy=new URL('/api/tools',location.origin);proxy.search=new URLSearchParams({action:'overpass',mode:'imagery',lat:c.lat, lng:c.lon,size:c.size,resolution});blob=await fetchAerialBlob(proxy,ctl.signal,42000)}
-  const im=await decodeAerialImage(blob);if(token!==aerial.token||ctl.signal.aborted||aerial.mode!=='aerial'||loaded?.c!==c)return;
+  activity('imagery','Decoding overview imagery',85,(blob.size/1048576).toFixed(2)+' MB received');const im=await decodeAerialImage(blob);if(token!==aerial.token||ctl.signal.aborted||aerial.mode!=='aerial'||loaded?.c!==c)return;
   const tex=new THREE.Texture(im);tex.colorSpace=THREE.SRGBColorSpace;tex.needsUpdate=true;tex.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
   const span=c.size*1609.344,geo=new THREE.PlaneGeometry(span,span),mat=new THREE.MeshBasicMaterial({map:tex,color:0xffffff,side:THREE.DoubleSide,toneMapped:false});
-  const mesh=new THREE.Mesh(geo,mat);mesh.rotation.x=-Math.PI/2;mesh.position.y=.012;mesh.name='USGS USDA aerial imagery';mesh.userData={source:'USGS / USDA NAIP orthoimagery',bounds:bounds(c)};model.add(mesh);aerial.mesh=mesh;aerial.key=key;updateAerialLighting();syncAerialLayers();aerialStatus('Aerial imagery active · '+resolution+' × '+resolution+' px · USGS / USDA.')
- }catch(e){if(token!==aerial.token||ctl.signal.aborted)return;syncAerialLayers();aerialStatus('Imagery unavailable: '+e.message+'. Basic ground remains available.',true)}finally{if(aerial.controller===ctl)aerial.controller=null}
+  const mesh=new THREE.Mesh(geo,mat);mesh.rotation.x=-Math.PI/2;mesh.position.y=0;mesh.name='USGS USDA aerial imagery';mesh.userData={source:'USGS / USDA NAIP orthoimagery',bounds:bounds(c)};model.add(mesh);aerial.mesh=mesh;aerial.key=key;updateAerialLighting();syncAerialLayers();aerialStatus('Aerial imagery active · '+resolution+' × '+resolution+' px · USGS / USDA.');activity('imagery','Overview imagery ready',100,resolution+' × '+resolution+' px · USGS / USDA','done')
+ }catch(e){if(token!==aerial.token||ctl.signal.aborted)return;syncAerialLayers();aerialStatus('Imagery unavailable: '+e.message+'. Basic ground remains available.',true);activity('imagery','Imagery unavailable',0,e.message+' · basic ground retained','error')}finally{if(aerial.controller===ctl)aerial.controller=null}
 }
-function setAerialMode(mode){aerial.mode=mode;$('groundMode').value=mode;$('aerialToggle').setAttribute('aria-pressed',String(mode==='aerial'));$('aerialToggle').textContent=mode==='aerial'?'Basic map':'Satellite';$('mapBasemap').value=mode==='aerial'?'aerial':'street';applyMapBasemap();void updateAerialSurface()}
-$('mapBasemap').onchange=applyMapBasemap;$('groundMode').onchange=()=>setAerialMode($('groundMode').value);$('aerialToggle').onclick=()=>setAerialMode(aerial.mode==='aerial'?'basic':'aerial');$('aerialOverlays').onchange=syncAerialLayers;$('aerialQuality').onchange=()=>{if(aerial.mode==='aerial')void updateAerialSurface(true)};$('aerialRetry').onclick=()=>void updateAerialSurface(true);
+function setAerialMode(mode){if(flight.preparing)cancelTourPreparation();aerial.mode=mode;$('groundMode').value=mode;$('aerialToggle').setAttribute('aria-pressed',String(mode==='aerial'));$('aerialToggle').textContent=mode==='aerial'?'Basic map':'Satellite';$('mapBasemap').value=mode==='aerial'?'aerial':'street';applyMapBasemap();void startAerialLoad()}
+$('mapBasemap').onchange=applyMapBasemap;$('groundMode').onchange=()=>setAerialMode($('groundMode').value);$('aerialToggle').onclick=()=>setAerialMode(aerial.mode==='aerial'?'basic':'aerial');$('aerialOverlays').onchange=syncAerialLayers;$('aerialQuality').onchange=()=>{if(aerial.mode==='aerial')void startAerialLoad(true)};$('aerialRetry').onclick=()=>void updateAerialSurface(true);
+
+
+function cancelTourPreparation(){
+ if(!flight.preparing)return;flight.prepController?.abort();flight.prepController=null;flight.preparing=false;
+ $('tourPlay').disabled=!loaded;$('tourDestination').disabled=!flight.options.length;$('tourRecord').disabled=!loaded||!canRecordTour()||!!flight.record;$('tourStop').disabled=true;$('tourTime').textContent='Tour preparation canceled';hideActivity('tour')
+}
+function routeClearance(route,buildings,exaggeration=1){
+ if(!route)return 4.5;let y=4.5;const steps=Math.max(1,Math.ceil(route.length/4));
+ for(let i=0;i<=steps;i++){const d=route.length*i/steps,p=smoothStreetPoint(route,d);
+  for(const b of buildings){const [x,z,X,Z]=b.box;if(p[0]<x-2||p[0]>X+2||p[1]<z-2||p[1]>Z+2)continue;
+   if(footprintDistance(p,b.rings)<2)y=Math.max(y,(b.h.h+b.h.min)*exaggeration+4)
+  }
+ }return y
+}
+function safeTourRoute(route){
+ if(!route)return null;const scale=num($('height').value),elevated=$('tourAltitude').value==='high';
+ let chosen=route,h=routeClearance(route,listing.buildings,scale);
+ if($('tourDestination').value==='auto'&&h>12){for(const candidate of flight.options.slice(0,12)){const v=routeClearance(candidate,listing.buildings,scale);if(v<h){chosen=candidate;h=v}if(h<=4.5)break}}
+ return {...chosen,streetY:Math.max(h,elevated?18:4.5)}
+}
+function detailArea(route,c){
+ const p=route.pts;let minX=Infinity,maxX=-Infinity,minZ=Infinity,maxZ=-Infinity;
+ for(const [x,z] of p){minX=Math.min(minX,x);maxX=Math.max(maxX,x);minZ=Math.min(minZ,z);maxZ=Math.max(maxZ,z)}
+ const span=Math.min(c.size*1609.344,Math.max(402.336,maxX-minX+210,maxZ-minZ+210)),limit=c.size*1609.344/2;
+ const x=clamp((minX+maxX)/2,-limit+span/2,limit-span/2),z=clamp((minZ+maxZ)/2,-limit+span/2,limit-span/2);
+ return {lat:c.lat-z/R/rad,lon:c.lon+x/R/rad/Math.cos(c.lat*rad),size:span/1609.344,x,z,span}
+}
+function clearTourDetail(){
+ if(aerial.detail){aerial.detail.removeFromParent();aerial.detail.geometry.dispose();aerial.detail.material.map?.dispose();aerial.detail.material.dispose()}aerial.detail=null;aerial.detailKey=null
+}
+function updateDetailVisibility(){
+ const d=aerial.detail;if(!d||!camera)return;const h=camera.position.y,opacity=clamp((240-h)/160,0,1);
+ d.visible=!!aerial.mesh?.visible&&opacity>.005;d.material.opacity=opacity
+}
+async function prepareTourDetail(route,signal){
+ if(!aerial.mesh||!loaded)return;const c=loaded.c,detail=detailArea(route,c);
+ if(!aerialCoverage(detail)||detail.size<.249)return;
+ const key=[detail.lat,detail.lon,detail.size].map(v=>v.toFixed(6)).join(':');
+ if(aerial.detailKey===key&&aerial.detail)return;
+ const token=aerial.token;activity('imagery','Preloading flight detail',null,'High-resolution aerial photo of the flight corridor');activity('tour','Preparing cinematic flight',null,'Waiting for sharper street imagery');
+ const url=new URL(NAIP_EXPORT);url.search=new URLSearchParams(aerialParameters(detail,2048));let blob;
+ try{blob=await fetchAerialBlob(url,signal,18000)}catch(e){abortCheck(signal);const backup=new URL('/api/tools',location.origin);backup.search=new URLSearchParams({action:'overpass',mode:'imagery',lat:detail.lat,lng:detail.lon,size:Math.max(.25,detail.size),resolution:2048});blob=await fetchAerialBlob(backup,signal,38000)}
+ abortCheck(signal);activity('imagery','Decoding flight detail',85,(blob.size/1048576).toFixed(2)+' MB received');
+ const im=await decodeAerialImage(blob);abortCheck(signal);if(aerial.token!==token||loaded?.c!==c||aerial.mode!=='aerial')return;
+ const tex=new THREE.Texture(im);tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=renderer.capabilities.getMaxAnisotropy();tex.needsUpdate=true;
+ const geometry=new THREE.PlaneGeometry(detail.span,detail.span),material=new THREE.MeshBasicMaterial({map:tex,side:THREE.DoubleSide,transparent:true,opacity:0,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2,toneMapped:false});
+ const mesh=new THREE.Mesh(geometry,material);mesh.rotation.x=-Math.PI/2;mesh.position.set(detail.x,.025,detail.z);mesh.name='High-detail aerial flight corridor';mesh.visible=false;scene.add(mesh);clearTourDetail();aerial.detail=mesh;aerial.detailKey=key;updateAerialLighting();activity('imagery','Flight imagery ready',100,'2048 px over '+Math.round(detail.span)+' m · source resolution may vary','done')
+}
 
 function toGeo(raw){
  if(raw?.type==='FeatureCollection')return raw;
@@ -744,7 +815,7 @@ async function timedFetch(url,signal,ms=20000){
  try{const r=await fetch(url,{signal:ctl.signal});if(!r.ok){const e=Error('HTTP '+r.status+' from '+new URL(url).hostname);e.http=r.status;throw e}return await r.arrayBuffer()}finally{clearTimeout(timer);signal.removeEventListener('abort',abort)}
 }
 async function getVectorMap(c,signal){
- abortCheck(signal);say('Loading fast OpenFreeMap vector tiles…');
+ abortCheck(signal);say('Loading fast OpenFreeMap vector tiles…');activity('map','Connecting to vector map',null,'Loading map metadata and decoder');
  try{
   const [vt,pbf,rawMeta]=await Promise.all([import('https://cdn.jsdelivr.net/npm/@mapbox/vector-tile@2.0.4/+esm'),import('https://cdn.jsdelivr.net/npm/pbf@4.0.1/+esm'),timedFetch('https://tiles.openfreemap.org/planet',signal)]);
   const meta=JSON.parse(new TextDecoder().decode(rawMeta)),template=meta.tiles?.[0];if(!template||!/^https:\/\/tiles\.openfreemap\.org\//.test(template))throw Error('Unexpected tile URL from OpenFreeMap');
@@ -756,7 +827,7 @@ async function getVectorMap(c,signal){
    for(const {t,tile} of batch){for(const name of ['building','transportation','transportation_name','water','park','landcover','landuse']){const l=tile.layers[name];if(!l)continue;for(let j=0;j<l.length;j++){const v=l.feature(j),g=v.toGeoJSON(t.x,t.y,t.z);if(!g.geometry||!overlaps(geomBounds(g.geometry),b))continue;const p=vectorProps(name,v.properties,g.geometry);if(!p)continue;
     if(p._label_only){if(p.name||p['name:en'])labelPaths.push({...g,properties:{...p,name:p.name||p['name:en']}});continue}
     const key=name+'|'+JSON.stringify(g.geometry.coordinates);if(!found.has(key))found.set(key,{...g,id:name+'/'+t.z+'/'+t.x+'/'+t.y+'/'+j,properties:p})
-   }}done++;say('Loading fast map tiles · '+done+' / '+tiles.length)}
+   }}done++;say('Loading fast map tiles · '+done+' / '+tiles.length);activity('map','Downloading map tiles',10+50*done/tiles.length,done+' / '+tiles.length+' tiles decoded')}
   }
   const features=[...found.values()];if(!features.length)throw Error('Vector tiles contain no supported city features in selected area');
   // Named road labels provide optional flythrough routes without rendering duplicate road geometry.
@@ -813,19 +884,19 @@ function mergeMapTiles(tiles){
 async function requestTiles(c,signal){
  if(c.size<.5)throw Error('Area is already at the smallest supported tile size.');
  const tiles=subdivideArea(c),parts=[];
- for(let i=0;i<tiles.length;i++){abortCheck(signal);say('Downloading same area in smaller tiles: '+(i+1)+' / '+tiles.length+'…');parts.push(await requestArea(tiles[i],signal,{proxyOnly:true}))}
+ for(let i=0;i<tiles.length;i++){abortCheck(signal);say('Downloading same area in smaller tiles: '+(i+1)+' / '+tiles.length+'…');activity('map','Downloading detailed map tiles',10+50*i/tiles.length,i+' / '+tiles.length+' areas received');parts.push(await requestArea(tiles[i],signal,{proxyOnly:true}))}
  return mergeMapTiles(parts)
 }
 async function load(options={}){
- if(active)return;if(flight.running)endTour(false);cancelListingFocus();let c;
+ if(active)return;cancelTourPreparation();if(flight.running)endTour(false);cancelListingFocus();let c;
  try{c=options.tiles&&lastRequested?{...lastRequested}:coords()}catch(e){say(e.message,true);return}
- lastRequested={...c};resetDiagnostics();$('mapProvider').disabled=true;const ctl=new AbortController();active=ctl;$('build').disabled=true;$('refreshMap').disabled=true;$('retryTiles').disabled=true;$('cancel').hidden=false;$('build').classList.add('busy');
+ lastRequested={...c};resetDiagnostics();hideActivity('tour');activity('map','Preparing map',5,'Checking cached data');$('mapProvider').disabled=true;const ctl=new AbortController();active=ctl;$('build').disabled=true;$('refreshMap').disabled=true;$('retryTiles').disabled=true;$('cancel').hidden=false;$('build').classList.add('busy');
  try{
   const key=cacheKey(c),cached=await cacheRead(key),legacy=!cached&&$('mapProvider').value!=='tiles'?await cacheRead('atlas3d-v2:'+c.lat.toFixed(5)+','+c.lon.toFixed(5)+','+c.size):null;abortCheck(ctl.signal);
   let raw,src='OpenStreetMap · live',stale=null;
   for(const entry of [cached,legacy]){if(!entry?.raw)continue;try{const validated=normalizeMapResponse(entry.raw);if(!stale)stale=validated;if(!options.force&&!options.tiles&&Date.now()-entry.time<86400000){raw=validated;src=(validated._atlasSource||'OpenStreetMap')+' · cached';break}}catch(e){diagnostic('Ignored invalid local cache',e)}}
   if(!raw){
-   say('Downloading buildings, roads, parks and water…');
+   say('Downloading buildings, roads, parks and water…');activity('map','Downloading map data',null,'Waiting for map provider');
    try{const provider=$('mapProvider').value||'auto';if(options.tiles){raw=await requestTiles(c,ctl.signal)}else if(provider==='osm'){raw=await requestArea(c,ctl.signal)}else {try{raw=await getVectorMap(c,ctl.signal)}catch(e){abortCheck(ctl.signal);if(provider==='tiles')throw e;say('Fast tiles unavailable; trying detailed OpenStreetMap…');raw=await requestArea(c,ctl.signal)}}src=raw._atlasSource||'OpenStreetMap · live'}
    catch(e){abortCheck(ctl.signal);
     if(!options.tiles&&c.size>=.5&&!isRateLimit(e)&&!e.rateLimited){$('retryTiles').hidden=false}
@@ -833,14 +904,14 @@ async function load(options={}){
     else throw e
    }
   }
-  abortCheck(ctl.signal);say('Converting map data and constructing 3D geometry…');await new Promise(r=>requestAnimationFrame(()=>setTimeout(r,0)));abortCheck(ctl.signal);
+  abortCheck(ctl.signal);activity('map','Converting map geometry',62,'Preparing feature collection');say('Converting map data and constructing 3D geometry…');await new Promise(r=>requestAnimationFrame(()=>setTimeout(r,0)));abortCheck(ctl.signal);
   const data=toGeo(raw);if(!Array.isArray(data?.features))throw Error('Map conversion returned no feature collection.');
-  draw(data,c,src,raw);
+  await drawAsync(data,c,src,raw,ctl.signal);activity('map','City ready',100,fmt(data.features.length)+' source features processed','done');
   if(!src.includes('cached')&&!src.includes('saved fallback'))void cacheWrite(key,{time:Date.now(),raw});
   if(src.includes('saved fallback'))say('Live provider unavailable. Showing previously saved map; see diagnostics.');
   if(data.conversionWarning)say(data.conversionWarning+(mapErrors.length?' See diagnostics.':''));if(!data.features.length)say('The provider returned a valid but empty map. Try a different location.',true);else if(!src.includes('saved fallback')){selectControlTab('scene');revealCity()}
  }catch(e){
-  if(ctl.signal.aborted)say('Request canceled.');else{diagnostic('Load result',e);$('mapDiagnostics').open=true;selectControlTab('map');say('Map load failed. '+e.message+' See the expanded diagnostics in the Map tab.',true)}
+  if(ctl.signal.aborted){say('Request canceled.');hideActivity('map')}else{activity('map','Map loading failed',0,e.message,'error');diagnostic('Load result',e);$('mapDiagnostics').open=true;selectControlTab('map');say('Map load failed. '+e.message+' See the expanded diagnostics in the Map tab.',true)}
  }finally{active=null;$('mapProvider').disabled=false;$('build').disabled=false;$('refreshMap').disabled=false;$('retryTiles').disabled=false;$('cancel').hidden=true;$('build').classList.remove('busy')}
 }
 $('retryTiles').onclick=()=>load({tiles:true,force:true});$('refreshMap').onclick=()=>load({force:true});
