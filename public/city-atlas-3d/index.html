@@ -26,7 +26,7 @@
 <div class="row"><button id="locate" class="grow">Use GPS</button><a href="https://www.openstreetmap.org/" target="_blank" rel="noopener noreferrer" class="grow">Find a place on OSM ↗</a></div>
 <label for="url">Or paste an OpenStreetMap map URL / lat, lon</label><div class="row"><input id="url" placeholder="39.5186, -104.7614" class="grow"><button id="applyUrl">Go</button></div>
 <label for="size">Square width: <strong id="sizeLabel">2 mi</strong></label><select id="size"><option value=".25">¼ mile</option><option value=".5">½ mile</option><option value="1">1 mile</option><option value="1.5">1.5 miles</option><option value="2" selected>2 miles</option></select>
-<button id="build" class="primary">Build 3D city</button><button id="cancel" hidden>Cancel request</button>
+<button id="build" class="primary">Build 3D city</button><button id="retryTiles" hidden>Retry same area in smaller tiles</button><button id="refreshMap" type="button">Refresh map data</button><details id="mapDiagnostics" hidden><summary>Map connection diagnostics</summary><pre id="mapDiagnosticText" style="white-space:pre-wrap;overflow-wrap:anywhere;font-size:11px;color:#c3cfdb;margin:8px 0 0"></pre><button id="copyMapDiagnostics" type="button">Copy diagnostics</button></details><button id="cancel" hidden>Cancel request</button>
 <label class="file">Import OSM JSON / XML or GeoJSON<input id="file" type="file" accept=".json,.geojson,.osm,.xml,application/json,application/xml"></label>
 <small>Live data is fetched only when requested. No API key required.</small></section>
 <section class="panel"><div class="sectionhead"><h2>Scene controls</h2><span class="num">02</span></div>
@@ -56,6 +56,7 @@ const say=(message,error=false)=>{$('status').textContent=message;$('status').cl
 const num=x=>Number(x), clamp=(x,a,b)=>Math.max(a,Math.min(b,x)), fmt=x=>x.toLocaleString(), R=6371008.8, rad=Math.PI/180;
 const styles={daylight:{known:0xcbd0d4,guess:0xb9c1c8,ground:0xd9dfd8,road:0xf5f4ef,bg:0xe1edf5},atlas:{known:0xe4d4b6,guess:0x8099a8,ground:0xd5d9d2,road:0xf0efea,bg:0xdbe4e9},clay:{known:0xf0ede5,guess:0xc9c9c4,ground:0xaeb6b6,road:0xe0dfd8,bg:0xd2d9dc},night:{known:0x29394f,guess:0x233247,ground:0x202d3b,road:0x3d4c5c,bg:0x09182f}};
 let map,box,marker,renderer,scene,camera,controls,model,groups,materials,active=null,loaded=null,changing=false,viewSpan=1000;
+let mapErrors=[],lastRequested=null;
 let hemiLight,sunLight;
 let listing={items:[],buildings:[],root:null,markers:[],selected:null,edit:null,focus:null,lookupBusy:false,demo:false};
 let flight={running:false,started:0,route:null,roads:[],landmarks:[],options:[],record:null,caption:null,previous:null};
@@ -611,7 +612,7 @@ async function locateListing(id){
  if(local){item.lat=null;item.lon=null;item.method='osm';saveListings();refreshListings();say('Matched address in loaded OpenStreetMap building data.');return}
  if(!confirm('Send this address to the US Census Geocoder? Results are approximate.'))return;
  listing.lookupBusy=true;say('Looking up address with US Census…');const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),22000);
- try{const response=await fetch('/api/overpass?mode=geocode',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode:'geocode',address:item.address}),signal:ctl.signal});const data=await response.json();if(!response.ok)throw Error(data.error||'Address lookup failed');if(!data.matches?.length)throw Error('No US address match. Enter coordinates manually.');
+ try{const response=await fetch('/api/tools?action=overpass',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode:'geocode',address:item.address}),signal:ctl.signal});const data=await response.json();if(!response.ok)throw Error(data.error||'Address lookup failed');if(!data.matches?.length)throw Error('No US address match. Enter coordinates manually.');
   const match=data.matches[0];if(!confirm('Use this approximate match?\n'+match.address+'\n'+match.lat+', '+match.lon+(data.matches.length>1?'\nMultiple candidates returned; verify before accepting.':'')))return;
   if(!listing.items.includes(item))return;item.lat=match.lat;item.lon=match.lon;item.method='census';saveListings();refreshListings();
   say('Approximate address located. Check the pin or enter rooftop coordinates.');if(item.resolved?.outside||!loaded||loaded.source.startsWith('Synthetic')){setCenter(item.lat,item.lon,14);say('Map centered at the address. Click Build 3D city to load the surrounding area.')}
@@ -633,20 +634,114 @@ $('listingRequestCancel').onclick=()=>$('listingDialog').close();
 $('listingRequestForm').onsubmit=e=>{e.preventDefault();const item=listing.items.find(i=>i.id===listing.selected);if(!item)return;const request={status:'Draft — not submitted or confirmed',demo:item.demo,address:item.address,price:item.price,name:$('listingRequestName').value,email:$('listingRequestEmail').value,preferredLocalTime:$('listingRequestTime').value,created:new Date().toISOString()};download('property-tour-request.json',new Blob([JSON.stringify(request,null,2)],{type:'application/json'}));$('listingDialog').close();say('Tour request downloaded. Share with the listing agent; no booking has been made.')};
 loadListings();refreshListings();
 
-function toGeo(raw){if(raw?.type==='FeatureCollection')return raw;if(typeof window.osmtogeojson!=='function')throw Error('OSM conversion library failed to load. Reload or import GeoJSON.');return window.osmtogeojson(raw,{flatProperties:true})}
+function simpleOSMGeo(raw){
+ const nodes=new Map(),features=[];for(const e of raw.elements)if(e.type==='node'&&Number.isFinite(e.lat)&&Number.isFinite(e.lon))nodes.set(e.id,[e.lon,e.lat]);
+ for(const e of raw.elements){if(e.type!=='way'||!e.tags)continue;
+  const coords=Array.isArray(e.geometry)?e.geometry.map(p=>p&&Number.isFinite(p.lat)&&Number.isFinite(p.lon)?[p.lon,p.lat]:null):Array.isArray(e.nodes)?e.nodes.map(id=>nodes.get(id)||null):[];
+  if(coords.length<2||coords.some(p=>!p))continue;const closed=coords.length>=4&&coords[0][0]===coords.at(-1)[0]&&coords[0][1]===coords.at(-1)[1];
+  const kind=type(e.tags),polygon=closed&&kind!=='roads';
+  if(kind==='building'&&!polygon)continue;
+  features.push({type:'Feature',id:'way/'+e.id,properties:{...e.tags,id:'way/'+e.id},geometry:{type:polygon?'Polygon':'LineString',coordinates:polygon?[coords]:coords}})
+ }return {type:'FeatureCollection',features,conversionWarning:'Fallback conversion: simple ways only; multipolygon relations may be omitted.'}
+}
+function toGeo(raw){
+ if(raw?.type==='FeatureCollection')return raw;
+ if(typeof window.osmtogeojson==='function'){try{const result=window.osmtogeojson(raw,{flatProperties:true});if(Array.isArray(result?.features))return result}catch(e){diagnostic('OSM conversion library',e)}}
+ if(Array.isArray(raw?.elements)){const fallback=simpleOSMGeo(raw);diagnostic('Fallback converter',Error(fallback.conversionWarning));return fallback}
+ throw Error('OSM conversion library unavailable. GeoJSON or Overpass JSON can still be imported.')
+}
 function osmQuery(c){const b=bounds(c).map(x=>x.toFixed(6)).join(',');const filters=['["building"]["building"!="no"]','["natural"="water"]','["waterway"="riverbank"]','["landuse"~"^(reservoir|grass|forest|recreation_ground|meadow|village_green)$"]','["leisure"~"^(park|garden)$"]','["natural"~"^(wood|grassland)$"]'];return '[out:json][timeout:22];('+filters.map(f=>'way'+f+'('+b+');relation'+f+'('+b+');').join('')+'way["highway"]('+b+'););out geom;'}
-function cacheKey(c){return 'atlas3d-v1:'+c.lat.toFixed(5)+','+c.lon.toFixed(5)+','+c.size}
+function cacheKey(c){return 'atlas3d-v2:'+c.lat.toFixed(5)+','+c.lon.toFixed(5)+','+c.size}
 function db(){return new Promise((resolve,reject)=>{const r=indexedDB.open('city-atlas-3d',1);r.onupgradeneeded=()=>r.result.createObjectStore('areas');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
 async function cacheRead(key){try{const d=await db();return await new Promise((resolve,reject)=>{const t=d.transaction('areas'),r=t.objectStore('areas').get(key);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);t.oncomplete=()=>d.close()})}catch{return null}}
 async function cacheWrite(key,value){try{const d=await db();await new Promise((resolve,reject)=>{const t=d.transaction('areas','readwrite'),s=t.objectStore('areas');s.put(value,key);const cursor=s.openCursor();cursor.onsuccess=()=>{const c=cursor.result;if(c){if(Date.now()-c.value.time>7*86400000)c.delete();c.continue()}};t.oncomplete=()=>{d.close();resolve()};t.onerror=()=>{d.close();reject(t.error)}})}catch{}}
-async function fetchJSON(url,opts,signal){const ctl=new AbortController();const abort=()=>ctl.abort();signal.addEventListener('abort',abort,{once:true});if(signal.aborted)ctl.abort();const timer=setTimeout(abort,32000);try{const r=await fetch(url,{...opts,signal:ctl.signal});if(!r.ok)throw Error('HTTP '+r.status);const j=await r.json();if(!Array.isArray(j.elements)||j.remark&&/runtime error|timed out/i.test(j.remark))throw Error(j.remark||'Invalid map data');return j}finally{clearTimeout(timer);signal.removeEventListener('abort',abort)}}
-async function load(){if(active)return;if(flight.running)endTour(false);let c;try{c=coords()}catch(e){say(e.message,true);return}const ctl=new AbortController();active=ctl;$('build').disabled=true;$('cancel').hidden=false;$('build').classList.add('busy');say('Checking local map cache…');try{const key=cacheKey(c),cached=await cacheRead(key);if(ctl.signal.aborted)throw Error('Canceled');let raw,src='OpenStreetMap · live';if(cached&&Date.now()-cached.time<86400000){raw=cached.raw;src='OpenStreetMap · cached'}else{say('Downloading buildings, roads, parks and water…');const proxy=new URL('/api/overpass',location.origin);proxy.search=new URLSearchParams({mode:'atlas',lat:c.lat.toFixed(5),lng:c.lon.toFixed(5),size:String(c.size)});try{raw=await fetchJSON(proxy,{},ctl.signal)}catch(e){if(ctl.signal.aborted)throw e;say('Server proxy unavailable; trying direct Overpass…');raw=await fetchJSON('https://overpass-api.de/api/interpreter',{method:'POST',body:new URLSearchParams({data:osmQuery(c)})},ctl.signal)}if(!ctl.signal.aborted)void cacheWrite(key,{time:Date.now(),raw})}if(ctl.signal.aborted)throw Error('Canceled');say('Constructing 3D geometry…');await new Promise(r=>requestAnimationFrame(()=>setTimeout(r,0)));if(ctl.signal.aborted)throw Error('Canceled');draw(toGeo(raw),c,src,raw)}catch(e){say(ctl.signal.aborted?'Request canceled.':e.message+' — try a smaller area or import an OSM file.',!ctl.signal.aborted)}finally{active=null;$('build').disabled=false;$('cancel').hidden=true;$('build').classList.remove('busy')}}
+function normalizeMapResponse(j){
+ if(j?.data&&Array.isArray(j.data.elements))j=j.data;
+ if(j?.type==='FeatureCollection'&&Array.isArray(j.features))return j;
+ if(j?.error)throw Error(typeof j.error==='string'?j.error:JSON.stringify(j.error));
+ if(j?.remark&&/error|timed?\s*out|timeout|out of memory|abort|incomplete/i.test(String(j.remark)))throw Error(String(j.remark));
+ if(!Array.isArray(j?.elements))throw Error('Response has no OSM elements array (keys: '+Object.keys(j||{}).slice(0,8).join(', ')+')');
+ return j
+}
+function diagnostic(label,e){mapErrors.push(label+': '+String(e?.message||e).slice(0,420));$('mapDiagnostics').hidden=false;$('mapDiagnosticText').textContent=mapErrors.join('\n\n')}
+function resetDiagnostics(){mapErrors=[];$('mapDiagnostics').hidden=true;$('mapDiagnosticText').textContent='';$('retryTiles').hidden=true}
+function abortCheck(signal){if(signal.aborted)throw Error('Canceled')}
+async function fetchJSON(url,opts,signal,label,ms=36000){
+ const ctl=new AbortController();let timedOut=false;const abort=()=>ctl.abort();signal.addEventListener('abort',abort,{once:true});if(signal.aborted)ctl.abort();const timer=setTimeout(()=>{timedOut=true;ctl.abort()},ms);
+ try{
+  const r=await fetch(url,{...opts,signal:ctl.signal});const body=await r.text();let j;
+  try{j=JSON.parse(body)}catch{throw Error('HTTP '+r.status+' · non-JSON response '+(r.headers.get('content-type')||'')+' · '+body.replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim().slice(0,180))}
+  if(!r.ok){const detail=j.error||j.remark||j.message||'';const providers=Array.isArray(j.providers)?' ('+j.providers.join('; ')+')':'';const e=Error('HTTP '+r.status+' · '+String(detail).slice(0,260)+providers);e.http=r.status;throw e}
+  return normalizeMapResponse(j)
+ }catch(e){if(signal.aborted)throw Error('Canceled');const err=timedOut?Error('Request timed out after '+Math.round(ms/1000)+' seconds'):e;diagnostic(label,err);throw err}
+ finally{clearTimeout(timer);signal.removeEventListener('abort',abort)}
+}
+function mapProxy(c){
+ const proxy=new URL('/api/tools',location.origin);proxy.search=new URLSearchParams({action:'overpass',mode:'atlas',lat:c.lat.toFixed(6),lng:c.lon.toFixed(6),size:String(c.size),v:'2'});return proxy
+}
+function isRateLimit(e){return e?.http===429||/\b429\b|rate.limit|too many requests/i.test(String(e?.message||''))}
+async function requestArea(c,signal,{proxyOnly=false}={}){
+ abortCheck(signal);let original;
+ try{return await fetchJSON(mapProxy(c),{cache:'no-store',headers:{Accept:'application/json'}},signal,'Internal Apps API '+c.size+' mi',42000)}catch(e){original=e;abortCheck(signal);if(isRateLimit(e)||proxyOnly)throw e}
+ say('Server request failed; trying the alternate OpenStreetMap provider…');
+ const url=new URL('https://overpass.private.coffee/api/interpreter');url.searchParams.set('data',osmQuery(c));
+ try{return await fetchJSON(url,{headers:{Accept:'application/json'}},signal,'Direct Overpass backup '+c.size+' mi',30000)}catch(e){abortCheck(signal);const err=Error('Map providers could not return complete data. '+(isRateLimit(e)?'Provider is rate limited. Try again later.':'See Map connection diagnostics for the exact responses.'));err.rateLimited=isRateLimit(e);err.cause=original;throw err}
+}
+function subdivideArea(c){
+ const width=c.size/2,delta=width*1609.344/2/R/rad,dl=delta/Math.cos(c.lat*rad);
+ return [-1,1].flatMap(y=>[-1,1].map(x=>({lat:c.lat+y*delta,lon:c.lon+x*dl,size:width})))
+}
+function mergeMapTiles(tiles){
+ if(!tiles.length)throw Error('No tile responses');
+ if(tiles.every(t=>t.type==='FeatureCollection')){
+  const map=new Map();for(const t of tiles)for(const f of t.features){const id=f.id??f.properties?.id??JSON.stringify(f.geometry);map.set(String(id),f)}
+  return {type:'FeatureCollection',features:[...map.values()]}
+ }
+ if(!tiles.every(t=>Array.isArray(t.elements)))throw Error('Tile providers returned different formats. Retry or import a file.');
+ const map=new Map();for(const tile of tiles)for(const e of tile.elements){if(e?.type&&e.id!=null){const key=e.type+'/'+e.id;const old=map.get(key);if(!old||JSON.stringify(e).length>JSON.stringify(old).length)map.set(key,e)}}
+ return {...tiles[0],elements:[...map.values()],remark:undefined}
+}
+async function requestTiles(c,signal){
+ if(c.size<.5)throw Error('Area is already at the smallest supported tile size.');
+ const tiles=subdivideArea(c),parts=[];
+ for(let i=0;i<tiles.length;i++){abortCheck(signal);say('Downloading same area in smaller tiles: '+(i+1)+' / '+tiles.length+'…');parts.push(await requestArea(tiles[i],signal,{proxyOnly:true}))}
+ return mergeMapTiles(parts)
+}
+async function load(options={}){
+ if(active)return;if(flight.running)endTour(false);cancelListingFocus();let c;
+ try{c=options.tiles&&lastRequested?{...lastRequested}:coords()}catch(e){say(e.message,true);return}
+ lastRequested={...c};resetDiagnostics();const ctl=new AbortController();active=ctl;$('build').disabled=true;$('refreshMap').disabled=true;$('retryTiles').disabled=true;$('cancel').hidden=false;$('build').classList.add('busy');
+ try{
+  const key=cacheKey(c),cached=await cacheRead(key),legacy=!cached?await cacheRead(key.replace('atlas3d-v2:','atlas3d-v1:')):null;abortCheck(ctl.signal);
+  let raw,src='OpenStreetMap · live',stale=null;
+  for(const entry of [cached,legacy]){if(!entry?.raw)continue;try{const validated=normalizeMapResponse(entry.raw);if(!stale)stale=validated;if(!options.force&&!options.tiles&&Date.now()-entry.time<86400000){raw=validated;src='OpenStreetMap · cached';break}}catch(e){diagnostic('Ignored invalid local cache',e)}}
+  if(!raw){
+   say('Downloading buildings, roads, parks and water…');
+   try{raw=options.tiles?await requestTiles(c,ctl.signal):await requestArea(c,ctl.signal)}
+   catch(e){abortCheck(ctl.signal);
+    if(!options.tiles&&c.size>=.5&&!isRateLimit(e)&&!e.rateLimited){$('retryTiles').hidden=false}
+    if(stale){raw=stale;src='OpenStreetMap · saved fallback';diagnostic('Live data unavailable; using saved map',e)}
+    else throw e
+   }
+  }
+  abortCheck(ctl.signal);say('Converting map data and constructing 3D geometry…');await new Promise(r=>requestAnimationFrame(()=>setTimeout(r,0)));abortCheck(ctl.signal);
+  const data=toGeo(raw);if(!Array.isArray(data?.features))throw Error('Map conversion returned no feature collection.');
+  draw(data,c,src,raw);
+  if(src==='OpenStreetMap · live')void cacheWrite(key,{time:Date.now(),raw});
+  if(src.includes('saved fallback'))say('Live provider unavailable. Showing previously saved map; see diagnostics.');
+  if(data.conversionWarning)say(data.conversionWarning+' See diagnostics.',true);if(!data.features.length)say('The provider returned a valid but empty map. Try a different location.',true);
+ }catch(e){
+  if(ctl.signal.aborted)say('Request canceled.');else{diagnostic('Load result',e);say(e.message+' Open Map connection diagnostics for details. Use Load sample to test the 3D viewer.',true)}
+ }finally{active=null;$('build').disabled=false;$('refreshMap').disabled=false;$('retryTiles').disabled=false;$('cancel').hidden=true;$('build').classList.remove('busy')}
+}
+$('retryTiles').onclick=()=>load({tiles:true,force:true});$('refreshMap').onclick=()=>load({force:true});
+$('copyMapDiagnostics').onclick=async()=>{try{await navigator.clipboard.writeText($('mapDiagnosticText').textContent);say('Map diagnostics copied.')}catch{say('Clipboard unavailable. Expand diagnostics and select the text manually.',true)}};
 function inferredCenter(data){let west=Infinity,east=-Infinity,south=Infinity,north=-Infinity;function scan(x){if(!Array.isArray(x))return;if(typeof x[0]==='number'&&typeof x[1]==='number'){if(Number.isFinite(x[0])&&Number.isFinite(x[1])){west=Math.min(west,x[0]);east=Math.max(east,x[0]);south=Math.min(south,x[1]);north=Math.max(north,x[1])}}else for(const y of x)scan(y)}for(const f of data.features)scan(f.geometry?.coordinates);if(!Number.isFinite(west))throw Error('No geographic coordinates found.');const lat=(south+north)/2,lon=(west+east)/2,size=Math.max(.25,(north-south)*rad*R/1609.344,(east-west)*rad*R*Math.cos(lat*rad)/1609.344);if(Math.abs(lat)>80||Math.abs(lon)>178||size>2.2)throw Error('Import covers more than about 2 miles or lies outside supported coordinates. Export a smaller region.');return {lat,lon,size}}
 function download(name,blob){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),10000)}
 function stem(){return 'city-atlas-'+loaded.c.lat.toFixed(4)+'_'+loaded.c.lon.toFixed(4)}
 function demo(){const c={lat:39.5186,lon:-104.7614,size:.25},features=[];const p=(x,y)=>[c.lon+x/R/rad/Math.cos(c.lat*rad),c.lat+y/R/rad];const polygon=(x,y,w,h,t)=>features.push({type:'Feature',properties:t,geometry:{type:'Polygon',coordinates:[[p(x,y),p(x+w,y),p(x+w,y+h),p(x,y+h),p(x,y)]]}});for(let i=-2;i<2;i++)for(let j=-2;j<2;j++){polygon(i*95+15,j*95+15,29,24,{building:'house','building:levels':1+((i+j+4)%3)});polygon(i*95+52,j*95+15,23,36,{building:'house'});polygon(i*95+15,j*95+51,53,27,{building:'commercial',height:10+(i+2)*4})}polygon(20,55,60,30,{leisure:'park'});polygon(-66,-66,21,23,{building:'tower',height:66});polygon(35,-70,22,23,{building:'office',height:42});for(let i=-2;i<=2;i++){for(const line of [[[i*95,-195],[i*95,195]],[[-195,i*95],[195,i*95]]])features.push({type:'Feature',properties:{highway:i===0?'primary':'residential',name:(line[0][0]===line[1][0]?'Sample Avenue ':'Sample Street ')+(i+3)},geometry:{type:'LineString',coordinates:line.map(q=>p(...q))}})}const d={type:'FeatureCollection',features};draw(d,c,'Synthetic demonstration · not real map data',d)}
 $('preset').onchange=()=>{if($('preset').value==='custom')return;const v=$('preset').value;setCenter(...v.split(',').map(Number),13);$('preset').value=v};for(const id of ['lat','lon'])$(id).onchange=()=>{try{const c=coords();setCenter(c.lat,c.lon)}catch(e){say(e.message,true)}};$('size').onchange=selection;$('applyUrl').onclick=()=>{const s=$('url').value.trim();let m=s.match(/^(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)$/);if(m)return setCenter(+m[1],+m[2],14);try{const u=new URL(s);if(!['openstreetmap.org','www.openstreetmap.org'].includes(u.hostname))throw Error();m=u.hash.match(/(?:^#|&)map=(\d+)\/(-?[\d.]+)\/(-?[\d.]+)/);if(m)return setCenter(+m[2],+m[3],clamp(+m[1],3,19));const la=u.searchParams.get('mlat'),lo=u.searchParams.get('mlon');if(la!==null&&lo!==null)return setCenter(+la,+lo,14)}catch{}say('Paste coordinates or an OpenStreetMap URL containing map coordinates.',true)};
-$('locate').onclick=()=>{if(!navigator.geolocation)return say('GPS is unavailable in this browser.',true);navigator.geolocation.getCurrentPosition(p=>setCenter(p.coords.latitude,p.coords.longitude,14),e=>say('Location unavailable: '+e.message,true),{timeout:10000,maximumAge:60000})};$('build').onclick=load;$('cancel').onclick=()=>active?.abort();$('demo').onclick=()=>{if(active)return say('Cancel the current download first.',true);try{demo()}catch(e){say(e.message,true)}};for(const id of ['buildings','roads','parks','water'])$(id).onchange=()=>{if(groups?.[id])groups[id].visible=$(id).checked};$('height').oninput=applyHeight;$('style').onchange=applyStyle;$('spin').onchange=()=>{if(controls&&!flight.running)controls.autoRotate=$('spin').checked};for(const id of ['iso','top','street','fit'])$(id).onclick=()=>view(id);$('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if($('scene').requestFullscreen)await $('scene').requestFullscreen();else say('Fullscreen is not supported on this browser.',true)}catch(e){say(e.message,true)}};
+$('locate').onclick=()=>{if(!navigator.geolocation)return say('GPS is unavailable in this browser.',true);navigator.geolocation.getCurrentPosition(p=>setCenter(p.coords.latitude,p.coords.longitude,14),e=>say('Location unavailable: '+e.message,true),{timeout:10000,maximumAge:60000})};$('build').onclick=()=>load();$('cancel').onclick=()=>active?.abort();$('demo').onclick=()=>{if(active)return say('Cancel the current download first.',true);try{demo()}catch(e){say(e.message,true)}};for(const id of ['buildings','roads','parks','water'])$(id).onchange=()=>{if(groups?.[id])groups[id].visible=$(id).checked};$('height').oninput=applyHeight;$('style').onchange=applyStyle;$('spin').onchange=()=>{if(controls&&!flight.running)controls.autoRotate=$('spin').checked};for(const id of ['iso','top','street','fit'])$(id).onclick=()=>view(id);$('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if($('scene').requestFullscreen)await $('scene').requestFullscreen();else say('Fullscreen is not supported on this browser.',true)}catch(e){say(e.message,true)}};
 $('file').onchange=async()=>{const f=$('file').files[0];$('file').value='';if(!f||active)return;try{if(f.size>40*1024*1024)throw Error('Import exceeds the 40 MB limit.');let raw;const s=await f.text();if(/^\s*</.test(s)){raw=new DOMParser().parseFromString(s,'application/xml');if(raw.querySelector('parsererror'))throw Error('Invalid OSM XML.')}else raw=JSON.parse(s);const data=toGeo(raw),c=inferredCenter(data);setCenter(c.lat,c.lon,14);const opt=[...$('size').options].find(o=>+o.value>=c.size);$('size').value=opt?.value||'2';selection();draw(data,c,'Imported map data',typeof raw.nodeType==='number'?s:raw)}catch(e){say(e.message,true)}};
 $('geojson').onclick=()=>{if(loaded)download(stem()+'.geojson',new Blob([JSON.stringify({...loaded.data,attribution:loaded.source.startsWith('Synthetic')?'Synthetic demonstration':'© OpenStreetMap contributors, ODbL; see https://www.openstreetmap.org/copyright'})],{type:'application/geo+json'}))};$('raw').onclick=()=>{if(loaded){const xml=typeof loaded.raw==='string';download(stem()+(xml?'.osm':'.json'),new Blob([xml?loaded.raw:JSON.stringify(loaded.raw)],{type:xml?'application/xml':'application/json'}))}};$('png').onclick=()=>{if(!loaded)return;renderer.render(scene,camera);renderer.domElement.toBlob(b=>{if(!b)return say('Image export failed.',true);const im=new Image(),u=URL.createObjectURL(b);im.onload=()=>{const canvas=document.createElement('canvas');canvas.width=im.width;canvas.height=im.height;const ctx=canvas.getContext('2d');ctx.drawImage(im,0,0);ctx.font='14px sans-serif';const credit=loaded.source.startsWith('Synthetic')?'Synthetic demonstration':'© OpenStreetMap contributors';const w=ctx.measureText(credit).width+20;ctx.fillStyle='#172333';ctx.fillRect(canvas.width-w,canvas.height-28,w,28);ctx.fillStyle='white';ctx.fillText(credit,canvas.width-w+10,canvas.height-9);canvas.toBlob(blob=>{if(blob)download(stem()+'.png',blob)},'image/png');URL.revokeObjectURL(u)};im.src=u},'image/png')};
 $('glb').onclick=async()=>{if(!loaded)return;try{$('glb').disabled=true;if(growth.state==='playing'||growth.state==='paused')finishGrowth();model.userData={source:loaded.source,attribution:loaded.source.startsWith('Synthetic')?'Synthetic demonstration':'© OpenStreetMap contributors (ODbL) https://www.openstreetmap.org/copyright',latitude:loaded.c.lat,longitude:loaded.c.lon,units:'meters',heightExaggeration:num($('height').value),note:'Flat terrain; approximate building heights'};model.updateMatrixWorld(true);const b=await new GLTFExporter().parseAsync(model,{binary:true,onlyVisible:true});download(stem()+'.glb',new Blob([b],{type:'model/gltf-binary'}));say('GLB exported. Coordinates are local meters; decorative night lights are viewport-only.')}catch(e){say('Export failed: '+e.message,true)}finally{$('glb').disabled=false}};
