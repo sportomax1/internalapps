@@ -510,7 +510,7 @@ const LISTING_KEY='city-atlas-listings-v1',usd=new Intl.NumberFormat('en-US',{st
 function listingId(){return globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2)}
 function normalizeAddress(s){return String(s||'').toLowerCase().replace(/[.,]/g,' ').replace(/\b(street|avenue|road|drive|boulevard|lane|court|place|parkway|circle|terrace|highway)\b/g,x=>({street:'st',avenue:'ave',road:'rd',drive:'dr',boulevard:'blvd',lane:'ln',court:'ct',place:'pl',parkway:'pkwy',circle:'cir',terrace:'ter',highway:'hwy'})[x]).replace(/\b(north|south|east|west)\b/g,x=>x[0]).replace(/\s+/g,' ').trim()}
 function validListing(v){
- const address=String(v.address||'').trim(),price=Number(v.price),beds=Number(v.beds);
+ const address=String(v.address||'').trim(),price=v.price==null||String(v.price).trim()===''?NaN:Number(v.price),beds=v.beds==null||String(v.beds).trim()===''?NaN:Number(v.beds);
  if(!address||address.length>220||!Number.isInteger(price)||price<1||price>1e9||!Number.isInteger(beds)||beds<0||beds>100)throw Error('Enter an address, whole-dollar price and valid bedroom count.');
  let lat=v.lat==null||v.lat===''?null:Number(v.lat),lon=v.lon==null||v.lon===''?null:Number(v.lon);
  if((lat===null)!==(lon===null)||lat!==null&&(!Number.isFinite(lat)||!Number.isFinite(lon)||Math.abs(lat)>90||Math.abs(lon)>180))throw Error('Enter both valid coordinates, or leave both blank.');
@@ -559,7 +559,7 @@ function resolveListing(item){
  if(b&&footprintDistance(point,b.rings)<80)return {building:b,point:b.center,exact:true,status:'Matched mapped building address'};
  const match=matchFootprint(point,listing.buildings);
  if(match&&match.distance===0&&item.method!=='census')return {building:match.building,point:match.building.center,exact:true,status:item.demo?'Synthetic demo building':'Coordinate falls within mapped footprint'};
- if(match)return {building:match.building,point:match.building.center,exact:false,status:'Approximate building candidate · '+Math.round(match.distance)+' m from pin; verify location'};
+ if(match)return {building:match.building,point,exact:false,status:'Approximate building candidate · '+Math.round(match.distance)+' m from pin; verify location'};
  return {point,exact:false,status:'Coordinate pin only · no nearby building footprint'}
 }
 function passesPrice(item){const a=$('listingMin').value,b=$('listingMax').value;return (!a||item.price>=Number(a))&&(!b||item.price<=Number(b))}
@@ -574,17 +574,17 @@ function refreshListings(){
  const marked=new Set();let mapped=0;
  for(const item of listing.items){item.resolved=resolveListing(item);if(!passesPrice(item))continue;const r=item.resolved;
   if(r.point&&!r.outside&&listing.root){
-   mapped++;const b=r.building;
+   mapped++;const b=r.building&&(r.exact||$('listingApprox').checked)?r.building:null;
    if(b&&(r.exact||$('listingApprox').checked)&&!marked.has(b)){
     const geo=polyGeom(b.poly,loaded.c,b.h.h,b.h.min);if(geo){const mat=new THREE.MeshStandardMaterial({color:0xf6d34b,emissive:0x665015,emissiveIntensity:.32,roughness:.85,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-3});const mesh=new THREE.Mesh(geo,mat);listing.root.add(mesh);marked.add(b)}
    }
-   const tag=listingButton((item.demo?'Demo · ':'')+usd.format(item.price),()=>focusListing(item.id));tag.className='listingtag'+(r.exact?'':' approx');tag.title=item.address+' · '+r.status;tag.setAttribute('aria-label',tag.title+' · '+usd.format(item.price));$('listingTags').append(tag);listing.markers.push({item,tag,x:r.point[0],z:r.point[1],top:b?b.h.min+b.h.h:0})
+   const tag=listingButton((item.demo?'Demo · ':r.exact?'':'≈ ')+usd.format(item.price),()=>focusListing(item.id));tag.className='listingtag'+(r.exact?'':' approx');tag.title=item.address+' · '+r.status;tag.setAttribute('aria-label',tag.title+' · '+usd.format(item.price));$('listingTags').append(tag);listing.markers.push({item,tag,x:b?b.center[0]:r.point[0],z:b?b.center[1]:r.point[1],top:b?b.h.min+b.h.h:0})
   }
   const row=document.createElement('div');row.className='listingrow';const addr=document.createElement('strong');addr.textContent=(item.demo?'DEMO · ':'')+item.address;const price=document.createElement('span');price.className='listingprice';price.textContent=usd.format(item.price)+' · '+item.beds+' beds';const state=document.createElement('span');state.className='listingstate';state.textContent=r.status;
-  const actions=document.createElement('div');actions.className='row';actions.style.flexWrap='wrap';if(r.point&&!r.outside)actions.append(listingButton('View',()=>focusListing(item.id)));if(!item.demo&&!r.exact)actions.append(listingButton('Locate',()=>locateListing(item.id)));actions.append(listingButton('Edit',()=>editListing(item.id)),listingButton('Delete',()=>{if(confirm('Delete '+item.address+'?')){listing.items=listing.items.filter(x=>x.id!==item.id);if(listing.edit===item.id)resetListingForm();if(listing.selected===item.id)closeListingCard();saveListings();refreshListings()}}));row.append(addr,price,state,actions);rows.append(row)
+  const actions=document.createElement('div');actions.className='row';actions.style.flexWrap='wrap';if(r.point&&!r.outside)actions.append(listingButton('View',()=>focusListing(item.id)));if(!item.demo&&!r.exact)actions.append(listingButton('Locate',()=>locateListing(item.id)));if(!item.demo&&item.lat!==null&&(r.outside||!loaded||loaded.source.startsWith('Synthetic')))actions.append(listingButton('Center map',()=>{setCenter(item.lat,item.lon,14);say('Map centered at the address. Click Build 3D city to load this area.')}));actions.append(listingButton('Edit',()=>editListing(item.id)),listingButton('Delete',()=>{if(confirm('Delete '+item.address+'?')){listing.items=listing.items.filter(x=>x.id!==item.id);if(listing.edit===item.id)resetListingForm();if(listing.selected===item.id)closeListingCard();saveListings();refreshListings()}}));row.append(addr,price,state,actions);rows.append(row)
  }
  $('listingSummary').textContent=visible.length+' of '+listing.items.length+' listings · '+mapped+' on current map';
- if(listing.selected){const item=listing.items.find(i=>i.id===listing.selected);if(!item||!passesPrice(item)||!$('listingVisible').checked)closeListingCard();else showListingCard(item)}
+ if(listing.selected){const item=listing.items.find(i=>i.id===listing.selected);if(!item||!passesPrice(item)||!$('listingVisible').checked||!item.resolved?.point||item.resolved.outside)closeListingCard();else showListingCard(item)}
 }
 function tickListingTags(){
  if(!camera||!listing.root)return;const show=$('listingVisible').checked&&$('buildings').checked&&!flight.running&&growth.state!=='playing'&&growth.state!=='paused';listing.root.visible=show;const area=$('viewport'),w=area.clientWidth,h=area.clientHeight;const scale=num($('height').value);const occupied=[];
@@ -599,7 +599,7 @@ function cancelListingFocus(){if(!listing.focus)return;listing.focus=null;if(con
 function focusListing(id){const item=listing.items.find(i=>i.id===id);if(!item?.resolved?.point||!camera)return;
  if(flight.running)endTour(false);if(growth.state==='playing'||growth.state==='paused')finishGrowth();cancelListingFocus();
  $('listingVisible').checked=true;$('buildings').checked=true;if(groups?.buildings)groups.buildings.visible=true;
- const {point,b}= {point:item.resolved.point,b:item.resolved.building};const top=b?(b.h.min+b.h.h)*num($('height').value):0,wide=b?Math.max(b.box[2]-b.box[0],b.box[3]-b.box[1]):14,d=Math.max(30,wide*2.6,top*1.4);const target=new THREE.Vector3(point[0],top*.45,point[1]);const end=new THREE.Vector3(point[0]+d*.75,top*.65+d*.7,point[1]+d*.9);
+ const b=item.resolved.building&&(item.resolved.exact||$('listingApprox').checked)?item.resolved.building:null,point=b?b.center:item.resolved.point;const top=b?(b.h.min+b.h.h)*num($('height').value):0,wide=b?Math.max(b.box[2]-b.box[0],b.box[3]-b.box[1]):14,d=Math.max(30,wide*2.6,top*1.4);const target=new THREE.Vector3(point[0],top*.45,point[1]);const end=new THREE.Vector3(point[0]+d*.75,top*.65+d*.7,point[1]+d*.9);
  listing.focus={start:performance.now(),from:camera.position.clone(),fromTarget:controls.target.clone(),end,target};controls.enabled=false;controls.autoRotate=false;showListingCard(item)
 }
 function tickListingFocus(now){const f=listing.focus;if(!f)return;const t=clamp((now-f.start)/1600,0,1),p=t*t*(3-2*t);camera.position.copy(f.from).lerp(f.end,p);controls.target.copy(f.fromTarget).lerp(f.target,p);camera.lookAt(controls.target);if(t>=1){cancelListingFocus();controls.update()}}
@@ -614,12 +614,12 @@ async function locateListing(id){
  try{const response=await fetch('/api/overpass?mode=geocode',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode:'geocode',address:item.address}),signal:ctl.signal});const data=await response.json();if(!response.ok)throw Error(data.error||'Address lookup failed');if(!data.matches?.length)throw Error('No US address match. Enter coordinates manually.');
   const match=data.matches[0];if(!confirm('Use this approximate match?\n'+match.address+'\n'+match.lat+', '+match.lon+(data.matches.length>1?'\nMultiple candidates returned; verify before accepting.':'')))return;
   if(!listing.items.includes(item))return;item.lat=match.lat;item.lon=match.lon;item.method='census';saveListings();refreshListings();
-  say('Approximate address located. Check the pin or enter rooftop coordinates.');if(item.resolved?.outside||!loaded){setCenter(item.lat,item.lon,14);say('Map centered at the address. Click Build 3D city to load the surrounding area.')}
+  say('Approximate address located. Check the pin or enter rooftop coordinates.');if(item.resolved?.outside||!loaded||loaded.source.startsWith('Synthetic')){setCenter(item.lat,item.lon,14);say('Map centered at the address. Click Build 3D city to load the surrounding area.')}
  }catch(e){say(e.message+' Use manual coordinates if needed.',true)}finally{clearTimeout(timer);listing.lookupBusy=false}
 }
 function addDemoListings(){
  if(active)return say('Cancel the map download before loading sample listings.',true);
- demo();const c=loaded.c,points=[[-160,-165],[-65,-70],[30,22],[125,118],[-65,118]],prices=[385000,475000,560000,695000,825000];
+ if(listing.items.filter(i=>!i.demo).length>195)return say('Remove some listings before adding five demo entries.',true);demo();const c=loaded.c,points=[[-160,-165],[-65,-70],[30,22],[125,118],[-65,118]],prices=[385000,475000,560000,695000,825000];
  listing.items=listing.items.filter(i=>!i.demo);for(let i=0;i<5;i++){const [x,y]=points[i];listing.items.push(validListing({address:'Demo Property '+(i+1)+' · fictional address',price:prices[i],beds:2+i%4,desc:['Starter home','Updated interior','Corner property','Spacious family home','Premium lot'][i],lat:c.lat+y/R/rad,lon:c.lon+x/R/rad/Math.cos(c.lat*rad),demo:true,method:'manual'}))}saveListings();refreshListings();say('Loaded five fictional listings on the synthetic sample city.')
 }
 $('listingForm').onsubmit=e=>{e.preventDefault();try{const old=listing.items.find(i=>i.id===listing.edit),address=$('listingAddress').value.trim(),lat=$('listingLat').value,lon=$('listingLon').value;const method=lat&&lon?(old&&Number(lat)===old.lat&&Number(lon)===old.lon?old.method:'manual'):'';const sameCoords=old&&Number(lat)===old.lat&&Number(lon)===old.lon;const changedAddress=old&&normalizeAddress(old.address)!==normalizeAddress(address);const item=validListing({id:old?.id,address,price:$('listingPrice').value,beds:$('listingBeds').value,desc:$('listingDesc').value,lat:changedAddress&&sameCoords?'':lat,lon:changedAddress&&sameCoords?'':lon,booking:$('listingBooking').value,method,demo:old?.demo});if(!old&&listing.items.length>=200)throw Error('Maximum 200 saved listings.');if(old)listing.items=listing.items.map(x=>x.id===old.id?item:x);else listing.items.push(item);saveListings();resetListingForm();refreshListings();if(item.lat===null&&!item.resolved?.exact)say('Listing added. Click Locate to find the address, or enter coordinates.');else say('Listing saved.')}catch(e){say(e.message,true)}};
