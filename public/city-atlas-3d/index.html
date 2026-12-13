@@ -92,7 +92,7 @@ function growthSchedule(entries){
  const maxDistance=Math.max(1,...entries.map(e=>e.distance));
  // Height bands enforce low-rise first and towers last; within each band the wave advances outward.
  const band=e=>e.height<12?0:e.height<30?1:2;
- const ordered=[...entries].sort((a,b)=>band(a)-band(b)||(a.distance/maxDistance*.8+Math.min(a.height,150)/150*.2)-(b.distance/maxDistance*.8+Math.min(b.height,150)/150*.2)||a.height-b.height);
+ const ordered=[...entries].sort((a,b)=>band(a)-band(b)||(band(a)===2?Math.floor(a.height/10)-Math.floor(b.height/10):0)||(a.distance/maxDistance*.8+Math.min(a.height,150)/150*.2)-(b.distance/maxDistance*.8+Math.min(b.height,150)/150*.2)||a.height-b.height);
  return ordered.map((e,i)=>({e,start:ordered.length===1?GROW_ROADS:GROW_ROADS+(GROW_DURATION-GROW_RISE-GROW_ROADS)*i/(ordered.length-1)}))
 }
 function resetGrowth(){
@@ -109,7 +109,7 @@ function prepareGrowth(){
 }
 function setBuildingProgress(e,p){
  const {pos,originalY}=e.batch;const ease=1-Math.pow(1-clamp(p,0,1),3);
- for(let i=e.offset,end=e.offset+e.count;i<end;i++)pos.setY(i,originalY[i]*ease);
+ for(let i=e.offset,end=e.offset+e.count;i<end;i++)pos.setY(i,p<=0?-2.1:originalY[i]*ease);
 }
 function roadVertexCount(elapsed,main,total){
  const quant=n=>Math.floor(n/6)*6;
