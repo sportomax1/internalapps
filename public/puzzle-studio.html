@@ -16,6 +16,8 @@
 
 
 .ad-dropzone{background:#f4f8fc;color:var(--navy);border:2px dashed #88a6c6;display:flex;flex-direction:column;gap:4px;min-height:104px;white-space:normal;text-align:center;padding:12px 6px;flex:none;width:100%}.ad-dropzone .ico{width:23px;height:23px}.ad-dropzone strong{font-size:14px}.ad-dropzone>span:last-child{font-size:11px;font-weight:500;color:#5e7288}.ad-dropzone:hover:not(:disabled),.ad-dropzone.drag,.ad-work.ad-dragover .ad-dropzone{background:#e3eef9;border-color:#356faa;color:var(--navy)}.ad-work.ad-dragover{outline:3px dashed #5280ad;outline-offset:-4px}.ad-text-head{padding-top:2px;border-top:1px solid var(--line)}.ad-text-head h2{font-size:14px}.ad-text-head button{min-height:29px;font-size:12px;padding:4px 9px}.ad-text-list{display:grid;gap:5px}.ad-text-row{display:flex;gap:4px;align-items:stretch;min-width:0}.ad-text-row .ad-text-edit{flex:1;min-width:0;justify-content:flex-start;white-space:nowrap;overflow:hidden;padding:6px 8px;min-height:30px;font-size:12px}.ad-text-edit span{overflow:hidden;text-overflow:ellipsis;min-width:0}.ad-text-row .ad-text-remove{padding:4px 7px;min-height:30px;color:var(--bad);font-size:12px}.ad-text-sample{border:1px solid var(--line);border-radius:8px;padding:22px 12px;text-align:center;font-size:23px;white-space:pre-wrap;overflow-wrap:anywhere;min-height:65px}.ad-text-head+.ad-text-list[hidden]{display:none!important}
+
+.ad-prefs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;align-items:end}.ad-prefs label{display:flex; flex-direction:column;gap:3px;color:var(--muted);font-size:11px;font-weight:650;min-width:0}.ad-prefs select,.ad-prefs input{width:100%;min-width:0;padding:7px 6px;border:1px solid var(--line);background:white;color:var(--ink);border-radius:6px;font-size:12px;height:34px}.ad-prefs input[type=color]{padding:3px}.ad-thumb .ad-pref-tag{top:4px;left:4px;bottom:auto;right:auto;background:#fffffff2;color:#294d71;line-height:1.15}.ad-layout-prefs{flex:none}
 </style></head>
 <body>
 <header><a class="brand" href="/" title="Internal Apps"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Puzzle Studio</span></a><div class="project-field"><input class="project-name" id="projectName" maxlength="100" aria-label="Project name"></div><div class="ad-mode" aria-label="Editor mode"><button id="adMode" aria-pressed="true">Adaptive</button><button id="manualMode" aria-pressed="false">Manual</button></div><div class="grow"></div><div class="header-tools"><button id="undo" class="icon-btn" title="Undo (Ctrl/⌘ Z)" aria-label="Undo"><span data-icon="undo"></span></button><button id="redo" class="icon-btn" title="Redo (Ctrl/⌘ Shift Z)" aria-label="Redo"><span data-icon="redo"></span></button><div class="menu-wrap"><button id="menuBtn" class="icon-btn" aria-label="Project menu" title="Project menu" aria-expanded="false"><span data-icon="more"></span></button><div id="projectMenu" class="menu-pop" hidden><button id="newProject">New project</button><button id="projectsBtn">Saved projects</button><button id="saveBtn">Save now</button><a href="/">Internal Apps home</a></div></div></div><span class="save-label" id="saveStatus" title="Photos stay on this device">Local project</span><button class="primary top-export" id="exportBtn"><span data-icon="download"></span>Export image</button></header>
@@ -33,14 +35,24 @@
     <div class="ad-head"><h2>Required zones</h2><span id="adZoneCount" class="mini"></span></div>
     <p class="ad-muted">Drag rectangles around people and details that must appear in the final crop. Everything else is flexible.</p>
     <div class="ad-controls ad-photo-nav"><button id="adPrev" aria-label="Previous photo">‹</button><span id="adName" class="ad-file-name"></span><button id="adNext" aria-label="Next photo">›</button></div>
+    <div class="ad-prefs" id="adPhotoPrefs">
+      <label>Photo orientation<select id="adPhotoOrientation"><option value="auto">Auto</option><option value="portrait">Prefer vertical</option><option value="landscape">Prefer horizontal</option></select></label>
+      <label title="Higher numbers encourage a larger photo tile">Size priority<select id="adPhotoRank"><option value="3">Normal (3)</option><option value="1">1 · Smallest</option><option value="2">2 · Smaller</option><option value="4">4 · Larger</option><option value="5">5 · Largest</option></select></label>
+    </div>
     <div class="ad-viewport"><div id="adEditorEmpty" class="ad-empty"><strong>Upload photos to begin</strong>Draw one or more required zones on each image.</div><div id="adFrame" class="ad-frame" hidden><img id="adSource" alt="Selected original photo" draggable="false"><div id="adZones" class="ad-zones" aria-label="Drag to mark required zones"></div></div></div>
     <div class="ad-controls"><button id="adFull">Keep entire photo</button><button id="adUndoZone">Remove last zone</button><button id="adClear">Clear zones</button></div>
     <div id="adZoneHelp" class="ad-status">No photo selected.</div>
   </section>
   <section class="ad-result" aria-label="Optimized collage preview">
     <div class="ad-head"><h2>Collage</h2><span class="mini">16 × 20 in · 300 DPI</span></div>
+    <div class="ad-prefs ad-layout-prefs">
+      <label>Puzzle orientation<select id="adPuzzleOrientation"><option value="auto">Auto (best fit)</option><option value="portrait">Vertical · 16 × 20</option><option value="landscape">Horizontal · 20 × 16</option></select></label>
+      <label>Photo edges<select id="adSeamMode"><option value="flush">Flush · no gaps</option><option value="gap">Small gaps</option><option value="blend">Soft blend</option></select></label>
+      <label id="adEdgeWidthLabel" hidden>Edge width<select id="adEdgeWidth"><option value="12">1 mm</option><option value="24">2 mm</option><option value="48">4 mm</option></select></label>
+      <label id="adGapColorLabel" hidden>Gap color<input id="adGapColor" type="color" value="#ffffff"></label>
+    </div>
     <div class="ad-controls"><button id="adGenerate" class="primary"><span data-icon="grid"></span>Generate</button><button id="adShuffle"><span data-icon="shuffle"></span>Reshuffle</button></div>
-    <div class="ad-preview"><div id="adPreviewEmpty" class="ad-empty"><strong>Your collage will appear here</strong>Generate a gapless arrangement with automatic orientation and variable-sized photos and text boxes.</div><canvas id="adCanvas" hidden aria-label="Optimized collage preview"></canvas></div>
+    <div class="ad-preview"><div id="adPreviewEmpty" class="ad-empty"><strong>Your collage will appear here</strong>Generate a custom arrangement using your protected areas, orientation, size and edge preferences.</div><canvas id="adCanvas" hidden aria-label="Optimized collage preview"></canvas></div>
     <div id="adStatus" class="ad-status" role="status" aria-live="polite">Upload photos, mark required zones, then generate.</div>
     <div class="ad-format"><label for="adFormat">Image format</label><select id="adFormat"><option value="image/png">PNG (lossless)</option><option value="image/jpeg">JPEG (100% quality)</option></select></div>
     <div class="ad-controls"><button id="adCopy">Copy image</button><button id="adSave" class="primary"><span data-icon="download"></span>Save image</button></div>
@@ -77,7 +89,7 @@ const $=id=>document.getElementById(id), clamp=(v,a,b)=>Math.max(a,Math.min(b,v)
 const presets={'60':[14,10,60],'252':[14,10,252],'520':[20,16,520],'1014':[30,20,1014]};
 const layouts=[{name:'2 × 2',r:[[0,0,.5,.5],[.5,0,.5,.5],[0,.5,.5,.5],[.5,.5,.5,.5]]},{name:'Feature',r:[[0,0,.64,1],[.64,0,.36,1/3],[.64,1/3,.36,1/3],[.64,2/3,.36,1/3]]},{name:'Mosaic',r:[[0,0,.4,.6],[.4,0,.6,.3],[.4,.3,.3,.3],[.7,.3,.3,.3],[0,.6,.6,.4],[.6,.6,.4,.4]]},{name:'Strips',r:[[0,0,.25,1],[.25,0,.25,1],[.5,0,.25,1],[.75,0,.25,1]]},{name:'Centerpiece',r:[[0,0,.25,.5],[0,.5,.25,.5],[.25,0,.5,1],[.75,0,.25,.5],[.75,.5,.25,.5]]},{name:'3 × 3',r:Array.from({length:9},(_,i)=>[i%3/3,Math.floor(i/3)/3,1/3,1/3])}];
 const newBlock=(r,photo=null)=>({id:uid(),x:r[0],y:r[1],w:r[2],h:r[3],photo,fit:'cover',zoom:1,panX:0,panY:0,rotation:0,flipX:false,flipY:false});
-const newState=()=>({editorMode:'adaptive',adaptiveZones:{},adaptiveTexts:[],id:uid(),name:'Untitled puzzle',preset:'520',orientation:'landscape',customW:20,customH:16,dpi:300,gap:.3,background:'#ffffff',caption:'',textColor:'#ffffff',captionPosition:'bottom',captionSize:3.5,captionX:.5,captionY:.9,manualLayout:false,photoIds:[],blocks:layouts[2].r.map(r=>newBlock(r))});
+const newState=()=>({editorMode:'adaptive',adaptiveZones:{},adaptiveTexts:[],adaptivePrefs:{},adaptiveOptions:{orientation:'auto',seam:'flush',edge:24,color:'#ffffff'},id:uid(),name:'Untitled puzzle',preset:'520',orientation:'landscape',customW:20,customH:16,dpi:300,gap:.3,background:'#ffffff',caption:'',textColor:'#ffffff',captionPosition:'bottom',captionSize:3.5,captionX:.5,captionY:.9,manualLayout:false,photoIds:[],blocks:layouts[2].r.map(r=>newBlock(r))});
 let state=newState(), selected=state.blocks[0].id, selectedPhoto=null, photos=new Map(), undoStack=[],redoStack=[],mode='edit',clean=false,pieces=false,safe=false,mergeStart=null,drag=null,uploadTarget=null,saveTimer,toastTimer,dbPromise,ready=false,revision=0,saveQueue=Promise.resolve(),exporting=false,rangeStart=new Map(), panel='photos', snap=true, snapGuides=[], swapStart=null, captionDrag=null;
 const block=()=>state.blocks.find(b=>b.id===selected), photo=b=>photos.get(b?.photo), blockIndex=id=>state.blocks.findIndex(b=>b.id===id), snapshot=()=>JSON.stringify(state), dimensions=()=>{let a=state.preset==='custom'?[state.customW,state.customH,0]:presets[state.preset];let w=a[0],h=a[1];if((state.orientation==='portrait'&&w>h)||(state.orientation==='landscape'&&h>w))[w,h]=[h,w];return {w,h,pieces:a[2],pxW:Math.round(w*state.dpi),pxH:Math.round(h*state.dpi)}};
 function toast(msg,error=false){clearTimeout(toastTimer);$('toast').textContent=msg;$('toast').classList.toggle('error',error);$('toast').hidden=false;toastTimer=setTimeout(()=>$('toast').hidden=true,5000)}
@@ -155,7 +167,13 @@ bindButton('editMode',()=>{mode='edit';clean=false;render()});bindButton('cropMo
 $('canvasArea').addEventListener('dragover',e=>{if(e.dataTransfer.types.includes('Files'))e.preventDefault()});$('canvasArea').addEventListener('drop',e=>{if(e.dataTransfer.files.length){e.preventDefault();importFiles(e.dataTransfer.files)}});
 document.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||document.querySelector('dialog[open]'))return;let mod=e.ctrlKey||e.metaKey;if(mod&&e.key.toLowerCase()==='z'){e.preventDefault();e.shiftKey?redo():undo()}else if(mod&&e.key.toLowerCase()==='y'){e.preventDefault();redo()}else if(mod&&e.key.toLowerCase()==='s'){e.preventDefault();save(true)}else if(e.key==='Escape'){mergeStart=swapStart=null;mode='edit';render()}});
 new ResizeObserver(()=>{if(!adOn()){renderCanvas();renderOverlays()}}).observe($('canvasArea'));window.addEventListener('pagehide',()=>{if(ready&&saveTimer)save(false)});
-function optimizeAdaptive(items, attempts=2200, seed=Date.now()) {
+function optimizeAdaptive(items, attempts=2200, seed=Date.now(), options={}) {
+  const gap=[12,24,48].includes(Number(options.gap))?Number(options.gap):0;
+  const canvases=options.orientation==='portrait'?[[4800,6000]]:options.orientation==='landscape'?[[6000,4800]]:[[6000,4800],[4800,6000]];
+  const rankWeights={1:.42,2:.68,3:1,4:1.6,5:2.55};
+  const ranked=items.some(p=>p.kind!=='text'&&Number(p.rank||3)!==3);
+  let canvasW=0,canvasH=0;
+
   let random=()=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296}, limit=(v,a,b)=>Math.max(a,Math.min(b,v));
   const normalized=items.map(p=>{
     if(p.kind==='text'){
@@ -165,8 +183,10 @@ function optimizeAdaptive(items, attempts=2200, seed=Date.now()) {
       return {...p,weight,aspect,min:.65,max:28};
     }
     let z=p.zones||[], u=z.length?{x:Math.min(...z.map(q=>q.x)),y:Math.min(...z.map(q=>q.y)),r:Math.max(...z.map(q=>q.x+q.w)),b:Math.max(...z.map(q=>q.y+q.h))}:null;
-    let aspect=p.w/p.h;
-    return {...p,weight:1,u,aspect,min:u?Math.max(.00001,(u.r-u.x)*aspect):.00001,max:u?aspect/Math.max(.00001,u.b-u.y):100000};
+    const sourceAspect=p.w/p.h, min=u?Math.max(.00001,(u.r-u.x)*sourceAspect):.00001,max=u?sourceAspect/Math.max(.00001,u.b-u.y):100000;
+    const pref=['portrait','landscape'].includes(p.orientation)?p.orientation:'auto',rank=rankWeights[Number(p.rank)]?Number(p.rank):3;
+    const ideal=pref==='portrait'?Math.min(sourceAspect,.80):pref==='landscape'?Math.max(sourceAspect,1.25):sourceAspect;
+    return {...p,weight:rankWeights[rank],pref,rank,u,aspect:limit(ideal,min,max),min,max};
   });
   const makeTree=(arr,style,depth=0)=>{
     if(arr.length===1){let p=arr[0];return {p,n:1,weight:p.weight,min:p.min,max:p.max,ideal:p.aspect}}
@@ -192,13 +212,17 @@ function optimizeAdaptive(items, attempts=2200, seed=Date.now()) {
   const place=(t,x,y,w,h,out,variation)=>{
     if(w<1||h<1)return false;
     if(t.p){
+      // A gutter is split evenly across shared edges; no outer border is added.
+      const g=gap/2,ix=x+(x>0?g:0),iy=y+(y>0?g:0),iw=w-(x>0?g:0)-(x+w<canvasW?g:0),ih=h-(y>0?g:0)-(y+h<canvasH?g:0);
+      if(iw<1||ih<1)return false;
+      const inner={ix,iy,iw,ih};
       if(t.p.kind==='text'){
         // Text tiles are reserved space, never overlaid on photos. Reject unusably small shapes.
-        if(w<150||h<90)return false;
-        out.push({id:t.p.id,kind:'text',x,y,w,h,retained:1,weight:t.p.weight,ideal:t.p.aspect});return true;
+        if(iw<150||ih<90)return false;
+        out.push({id:t.p.id,kind:'text',x,y,w,h,...inner,retained:1,weight:t.p.weight,ideal:t.p.aspect});return true;
       }
-      let c=crop(t.p,w,h);if(!c)return false;
-      out.push({id:t.p.id,x,y,w,h,...c});return true;
+      let c=crop(t.p,iw,ih);if(!c)return false;
+      out.push({id:t.p.id,x,y,w,h,...inner,...c,weight:t.p.weight,pref:t.p.pref,rank:t.p.rank});return true;
     }
     let a=t.a,b=t.b,v=t.v, len=v?w:h,other=v?h:w;
     // Child aspect intervals become permissible integer split positions.
@@ -208,7 +232,7 @@ function optimizeAdaptive(items, attempts=2200, seed=Date.now()) {
     if(low>high)return false;
     const idealA=v?a.ideal:1/a.ideal,idealB=v?b.ideal:1/b.ideal;
     const shape=idealA/(idealA+idealB),balance=a.weight/t.weight;
-    const fraction=variation===0?shape:variation===1?.65*shape+.35*balance:variation===2?.35*shape+.65*balance:.6*shape+.4*balance+(random()-.5)*.3;
+    const fraction=variation===0?shape:variation===1?.7*shape+.3*balance:variation===2?.3*shape+.7*balance:variation===3?balance:.5*shape+.5*balance+(random()-.5)*.3;
     let split=limit(Math.round(len*fraction),low,high);
     return v?place(a,x,y,split,h,out,variation)&&place(b,x+split,y,w-split,h,out,variation):place(a,x,y,w,split,out,variation)&&place(b,x,y+split,w,h-split,out,variation);
   };
@@ -220,19 +244,30 @@ function optimizeAdaptive(items, attempts=2200, seed=Date.now()) {
     else if(i===2)arr.sort((a,b)=>b.aspect-a.aspect);
     else if(i>2)for(let j=n-1;j>0;j--){let k=Math.floor(random()*(j+1));[arr[j],arr[k]]=[arr[k],arr[j]]}
     const tree=makeTree(arr,i%4);
-    for(const [W,H] of [[6000,4800],[4800,6000]]){
+    for(const [W,H] of canvases){
+      canvasW=W;canvasH=H;
       if(W/H<tree.min-1e-8||W/H>tree.max+1e-8)continue;
       const out=[];
       if(!place(tree,0,0,W,H,out,i%5))continue;
       let score=0, smallest=Infinity;
       for(let t of out){
-        const a=t.w*t.h/(W*H)*totalWeight/(t.weight||1);
+        const a=t.iw*t.ih/(W*H)*totalWeight/(t.weight||1), ar=t.iw/t.ih;
         smallest=Math.min(smallest,a);
         if(t.kind==='text'){
           score-=.52*Math.abs(Math.log(a))+.075*Math.abs(Math.log((t.w/t.h)/t.ideal));
           // Prefer a box with enough space for readable text, relative to its requested size.
-          if(t.h<160||t.w<350)score-=.35;
-        }else score+=Math.log(Math.max(1e-9,t.retained))-.16*Math.abs(Math.log(a))-.22*Math.max(0,Math.log(220/t.dpi));
+          if(t.ih<160||t.iw<350)score-=.35;
+        }else{
+          score+=Math.log(Math.max(1e-9,t.retained))-(ranked?.66:.16)*Math.abs(Math.log(a))-.22*Math.max(0,Math.log(220/t.dpi));
+          if(t.pref==='portrait'&&ar>=1)score-=.52+.95*Math.log(ar);
+          if(t.pref==='landscape'&&ar<=1)score-=.52+.95*Math.log(1/ar);
+        }
+      }
+      if(ranked){
+        const groups=new Map();
+        for(const t of out){if(t.kind==='text')continue;const list=groups.get(t.rank)||[];list.push(t.iw*t.ih);groups.set(t.rank,list)}
+        const ranks=[...groups.keys()].sort((a,b)=>a-b),avg=r=>groups.get(r).reduce((s,a)=>s+a,0)/groups.get(r).length;
+        for(let k=1;k<ranks.length;k++)score-=.65*Math.max(0,Math.log(avg(ranks[k-1])/avg(ranks[k])));
       }
       score=score/n-.5*Math.max(0,.38-smallest);
       if(!Number.isFinite(score))continue;
@@ -251,10 +286,38 @@ const adOn=()=>state.editorMode!=='manual';
 const adIds=()=>state.photoIds.filter(id=>photos.has(id));
 const adZonesFor=id=>state.adaptiveZones?.[id]||[];
 const adTexts=()=>state.adaptiveTexts||[];
-const adSignature=()=>{
-  const p=adIds().map(id=>{const p=photos.get(id);return [id,p.w,p.h,adZonesFor(id)]});
-  return JSON.stringify(adTexts().length?[p,adTexts()]:p);
+const adPref=id=>{
+  const p=state.adaptivePrefs?.[id]||{},orientation=['portrait','landscape'].includes(p.orientation)?p.orientation:'auto',raw=Number(p.rank);
+  return{orientation,rank:[1,2,3,4,5].includes(raw)?raw:3};
 };
+const adOptions=()=>{
+  const p=state.adaptiveOptions||{};
+  return{orientation:['portrait','landscape'].includes(p.orientation)?p.orientation:'auto',seam:['gap','blend'].includes(p.seam)?p.seam:'flush',edge:[12,24,48].includes(Number(p.edge))?Number(p.edge):24,color:/^#[0-9a-f]{6}$/i.test(p.color||'')?p.color:'#ffffff'};
+};
+const adSignature=()=>{
+  const p=adIds().map(id=>{const p=photos.get(id);return [id,p.w,p.h,adZonesFor(id)]}),base=adTexts().length?[p,adTexts()]:p;
+  const prefs=adIds().map(id=>[id,adPref(id)]).filter(([,q])=>q.orientation!=='auto'||q.rank!==3);
+  const o=adOptions(),gap=o.seam==='gap'?o.edge:0;
+  // Preserve old project signatures for default settings; non-geometric seam styling is drawn live.
+  return JSON.stringify(prefs.length||o.orientation!=='auto'||gap?[base,prefs,o.orientation,gap]:base);
+};
+function adChangePref(key,value){
+  if(adBusy||!adSelected)return;
+  const id=adSelected,before=adPref(id),next={...before,[key]:key==='rank'?Number(value):value};
+  if(JSON.stringify(next)===JSON.stringify(before))return;
+  adNotice='Photo preference updated. Generate a new layout.';
+  mutate(()=>{state.adaptivePrefs={...state.adaptivePrefs};if(next.orientation==='auto'&&next.rank===3)delete state.adaptivePrefs[id];else state.adaptivePrefs[id]=next;delete state.adaptiveLayout});
+}
+function adChangeOption(key,value){
+  if(adBusy)return;
+  const before=adSignature(),o=adOptions(),next={...o,[key]:key==='edge'?Number(value):value};
+  if(JSON.stringify(o)===JSON.stringify(next))return;
+  mutate(()=>{
+    state.adaptiveOptions=next;
+    if(before!==adSignature()){delete state.adaptiveLayout;adNotice='Layout settings updated. Generate a new layout.'}
+    else adNotice='';
+  });
+}
 const adFontStyles={
   serif:{family:'Georgia, "Times New Roman", serif',style:'normal',weight:700},
   italic:{family:'Georgia, "Times New Roman", serif',style:'italic',weight:700},
@@ -359,20 +422,67 @@ function adPaintZones(){
 }
 function adPoint(e){const r=$('adZones').getBoundingClientRect();return{x:clamp((e.clientX-r.left)/Math.max(1,r.width),0,1),y:clamp((e.clientY-r.top)/Math.max(1,r.height),0,1)}}
 function adRect(a,b){return{x:Math.min(a.x,b.x),y:Math.min(a.y,b.y),w:Math.abs(a.x-b.x),h:Math.abs(a.y-b.y)}}
+function adBlendSeams(ctx,l,W,H,edge){
+  // Pixel-only crossfade between neighboring photo tiles; no generated content or extended image material.
+  const sx=W/l.W,sy=H/l.H,pts=l.tiles.filter(t=>t.kind!=='text'),bounds=new Map(),protectedRects=new Map();
+  for(const t of pts){
+    const x=Math.round(t.x*sx),y=Math.round(t.y*sy),r=Math.round((t.x+t.w)*sx),b=Math.round((t.y+t.h)*sy);
+    bounds.set(t.id,{x,y,r,b});const p=photos.get(t.id);
+    const rects=adZonesFor(t.id).map(z=>{
+      const ax=x+(z.x*p.w-t.sx)/t.sw*(r-x),ay=y+(z.y*p.h-t.sy)/t.sh*(b-y);
+      const bx=x+((z.x+z.w)*p.w-t.sx)/t.sw*(r-x),by=y+((z.y+z.h)*p.h-t.sy)/t.sh*(b-y);
+      return{x:Math.max(x,ax),y:Math.max(y,ay),r:Math.min(r,bx),b:Math.min(b,by)};
+    });
+    protectedRects.set(t.id,rects);
+  }
+  const safe=(id,x,y)=>!protectedRects.get(id).some(q=>x<q.r&&x+1>q.x&&y<q.b&&y+1>q.y);
+  // Symmetric feathering: at the boundary the two pixels converge, fading back to the originals.
+  const mix=(data,a,b,f)=>{for(let c=0;c<3;c++){const u=data[a+c],v=data[b+c];data[a+c]=Math.round(u+(v-u)*f);data[b+c]=Math.round(v+(u-v)*f)}};
+  function vertical(a,b){
+    const A=bounds.get(a.id),B=bounds.get(b.id),x=A.r,y=Math.max(A.y,B.y),h=Math.min(A.b,B.b)-y;
+    const d=Math.min(Math.max(1,Math.round(edge*sx/2)),A.r-A.x,B.r-B.x);
+    if(h<=0||d<=0||x!==B.x)return;
+    const img=ctx.getImageData(x-d,y,2*d,h),p=img.data,stride=2*d;
+    for(let row=0;row<h;row++)for(let k=0;k<d;k++){
+      const ax=x-1-k,bx=x+k,yy=y+row;if(!safe(a.id,ax,yy)||!safe(b.id,bx,yy))continue;
+      mix(p,4*(row*stride+d-1-k),4*(row*stride+d+k),.5*(1-k/d));
+    }
+    ctx.putImageData(img,x-d,y);
+  }
+  function horizontal(a,b){
+    const A=bounds.get(a.id),B=bounds.get(b.id),y=A.b,x=Math.max(A.x,B.x),w=Math.min(A.r,B.r)-x;
+    const d=Math.min(Math.max(1,Math.round(edge*sy/2)),A.b-A.y,B.b-B.y);
+    if(w<=0||d<=0||y!==B.y)return;
+    const img=ctx.getImageData(x,y-d,w,2*d),p=img.data;
+    for(let col=0;col<w;col++)for(let k=0;k<d;k++){
+      const ay=y-1-k,by=y+k,xx=x+col;if(!safe(a.id,xx,ay)||!safe(b.id,xx,by))continue;
+      mix(p,4*((d-1-k)*w+col),4*((d+k)*w+col),.5*(1-k/d));
+    }
+    ctx.putImageData(img,x,y-d);
+  }
+  for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){
+    const a=pts[i],b=pts[j],v=Math.min(a.y+a.h,b.y+b.h)>Math.max(a.y,b.y),h=Math.min(a.x+a.w,b.x+b.w)>Math.max(a.x,b.x);
+    if(v&&a.x+a.w===b.x)vertical(a,b);else if(v&&b.x+b.w===a.x)vertical(b,a);
+    if(h&&a.y+a.h===b.y)horizontal(a,b);else if(h&&b.y+b.h===a.y)horizontal(b,a);
+  }
+}
 function adDraw(ctx,l,W,H){
   ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
+  const opt=adOptions();
+  ctx.fillStyle=opt.seam==='gap'?opt.color:'#ffffff';ctx.fillRect(0,0,W,H);
   for(const t of l.tiles){
-    const x=Math.round(t.x*W/l.W),y=Math.round(t.y*H/l.H),r=Math.round((t.x+t.w)*W/l.W),b=Math.round((t.y+t.h)*H/l.H);
+    const tx=t.ix??t.x,ty=t.iy??t.y,tw=t.iw??t.w,th=t.ih??t.h;
+    const x=Math.round(tx*W/l.W),y=Math.round(ty*H/l.H),r=Math.round((tx+tw)*W/l.W),b=Math.round((ty+th)*H/l.H);
     if(r<=x||b<=y)continue;
     if(t.kind==='text'){
       const box=adTexts().find(box=>box.id===t.id);if(!box)throw Error('A text box is missing. Generate again.');
-      // Fit at print size, then scale the exact same typesetting into the preview.
-      ctx.save();ctx.beginPath();ctx.rect(x,y,r-x,b-y);ctx.clip();ctx.translate(x,y);ctx.scale((r-x)/t.w,(b-y)/t.h);adDrawTextTile(ctx,box,t.w,t.h);ctx.restore();
+      ctx.save();ctx.beginPath();ctx.rect(x,y,r-x,b-y);ctx.clip();ctx.translate(x,y);ctx.scale((r-x)/tw,(b-y)/th);adDrawTextTile(ctx,box,tw,th);ctx.restore();
     }else{
       const p=photos.get(t.id);if(!p?.img)throw Error('A source photo is missing. Generate again.');
       ctx.drawImage(p.img,t.sx,t.sy,t.sw,t.sh,x,y,r-x,b-y);
     }
   }
+  if(opt.seam==='blend')adBlendSeams(ctx,l,W,H,opt.edge);
 }
 function adRender(){
   const active=adOn();$('adaptiveWorkspace').hidden=!active;$('manualWorkspace').hidden=active;$('exportBtn').hidden=active;
@@ -386,7 +496,10 @@ function adRender(){
     const item=photos.get(id),count=adZonesFor(id).length,btn=document.createElement('button'),im=document.createElement('img'),tag=document.createElement('span');
     btn.className='ad-thumb';btn.type='button';btn.disabled=adBusy;btn.setAttribute('aria-pressed',String(id===adSelected));btn.setAttribute('aria-label',item.name+', '+count+' required zones');
     btn.title=item.name+' · '+count+' required zone'+(count===1?'':'s');im.src=item.url;im.alt='';tag.textContent=count?count+' zone'+(count===1?'':'s'):'Flexible';
-    btn.append(im,tag);btn.onclick=()=>adChoose(id);root.append(btn);
+    btn.append(im,tag);
+    const pref=adPref(id);
+    if(pref.orientation!=='auto'||pref.rank!==3){const badge=document.createElement('span');badge.className='ad-pref-tag';badge.textContent=[pref.orientation==='portrait'?'Vertical':pref.orientation==='landscape'?'Horizontal':'',pref.rank!==3?'#'+pref.rank:''].filter(Boolean).join(' · ');btn.append(badge);btn.title+=' · '+badge.textContent}
+    btn.onclick=()=>adChoose(id);root.append(btn);
   }
   root.scrollTop=scroll;adRenderTexts();
   $('adPhotoCount').textContent=n+' photo'+(n===1?'':'s');
@@ -400,15 +513,26 @@ function adRender(){
   $('adPrev').disabled=adBusy||n<2;$('adNext').disabled=adBusy||n<2;
   $('adFull').disabled=adBusy||!p;$('adUndoZone').disabled=adBusy||!zones.length;$('adClear').disabled=adBusy||!zones.length;$('adRemove').disabled=adBusy||!p;$('adUpload').disabled=adBusy;
   adPaintZones();
+  const pf=adPref(adSelected),opt=adOptions();
+  $('adPhotoOrientation').value=pf.orientation;$('adPhotoRank').value=String(pf.rank);
+  $('adPhotoOrientation').disabled=adBusy||!p;$('adPhotoRank').disabled=adBusy||!p;
+  $('adPuzzleOrientation').value=opt.orientation;$('adSeamMode').value=opt.seam;$('adEdgeWidth').value=String(opt.edge);$('adGapColor').value=opt.color;
+  $('adEdgeWidthLabel').hidden=opt.seam==='flush';$('adGapColorLabel').hidden=opt.seam!=='gap';
+  for(const id of ['adPuzzleOrientation','adSeamMode','adEdgeWidth','adGapColor'])$(id).disabled=adBusy;
+  const paintKey=JSON.stringify(opt);
   const l=adCurrent(), canvas=$('adCanvas');canvas.hidden=!l;$('adPreviewEmpty').hidden=!!l;
-  if(l&&adPreviewKey!==state.id+l.key+l.signature){let W=Math.round(l.W*.2),H=Math.round(l.H*.2);canvas.width=W;canvas.height=H;adDraw(canvas.getContext('2d',{alpha:false}),l,W,H);adPreviewKey=state.id+l.key+l.signature}
+  if(l&&adPreviewKey!==state.id+l.key+l.signature+paintKey){let W=Math.round(l.W*.2),H=Math.round(l.H*.2);canvas.width=W;canvas.height=H;adDraw(canvas.getContext('2d',{alpha:false}),l,W,H);adPreviewKey=state.id+l.key+l.signature+paintKey}
   if(!l)adPreviewKey='';
   $('adGenerate').disabled=adBusy||!n;$('adShuffle').disabled=adBusy||!l||n+adTexts().length<2;$('adSave').disabled=adBusy||!l;$('adCopy').disabled=adBusy||!l;$('adFormat').disabled=adBusy;
   const status=$('adStatus');status.className='ad-status';
   if(adBusy){status.textContent=adNotice||'Working…';return}
   if(l){
     const pts=l.tiles.filter(t=>t.kind!=='text'),low=pts.filter(t=>t.dpi<150).length,below=pts.filter(t=>t.dpi<300).length,min=Math.floor(Math.min(...pts.map(t=>t.dpi))),count=adTexts().length;
-    status.classList.add(below?'warn':'good');status.textContent=(l.W>l.H?'Landscape · ':'Portrait · ')+l.W.toLocaleString()+' × '+l.H.toLocaleString()+' px · '+n+' photo'+(n===1?'':'s')+(count?' · '+count+' text box'+(count===1?'':'es'):'')+' · all required zones visible. '+(below?below+' photo'+(below===1?'':'s')+' below 300 effective DPI (lowest '+min+' DPI'+(low?', '+low+' below 150 DPI':'')+').':'All photos meet 300 effective DPI.')+(adNotice?' '+adNotice:'');
+    const desired=pts.filter(t=>adPref(t.id).orientation!=='auto'),matched=desired.filter(t=>{const ratio=(t.iw??t.w)/(t.ih??t.h);return adPref(t.id).orientation==='portrait'?ratio<1:ratio>1}).length;
+    const prefsText=desired.length?' '+matched+'/'+desired.length+' photo orientation preferences met.'+(matched<desired.length?' Required zones take priority.':''):'';
+    const priorityText=pts.some(t=>adPref(t.id).rank!==3)?' Size priorities are relative.':'';
+    const seamText=opt.seam==='gap'?' '+Math.round(opt.edge/12)+' mm gaps.':opt.seam==='blend'?' Soft blended photo edges.':' Flush edges.';
+    status.classList.add(below||matched<desired.length?'warn':'good');status.textContent=(l.W>l.H?'Landscape · ':'Portrait · ')+l.W.toLocaleString()+' × '+l.H.toLocaleString()+' px · '+n+' photo'+(n===1?'':'s')+(count?' · '+count+' text box'+(count===1?'':'es'):'')+' · all required zones visible.'+prefsText+priorityText+seamText+' '+(below?below+' photo'+(below===1?'':'s')+' below 300 effective DPI (lowest '+min+' DPI'+(low?', '+low+' below 150 DPI':'')+').':'All photos meet 300 effective DPI.')+(adNotice?' '+adNotice:'');
   }else{status.textContent=adNotice||(n?'Mark required zones, then generate.':'Upload photos, mark required zones, then generate.');if(adNotice.startsWith('No valid')||n+adTexts().length>144)status.classList.add('bad')}
 }
 async function adGenerate(shuffle=false){
@@ -423,18 +547,18 @@ async function adGenerate(shuffle=false){
     const different=l=>!adViewed.has(l.key);const substantiallyDifferent=l=>different(l)&&(!old||l.W!==old.W||l.tiles.some(t=>{const q=old.tiles.find(t2=>t2.id===t.id);return q&&(Math.abs(t.x-q.x)>l.W*.13||Math.abs(t.y-q.y)>l.H*.13||Math.abs(t.w-q.w)>l.W*.15||Math.abs(t.h-q.h)>l.H*.15)}));
     let next=shuffle?(adAlternatives.find(substantiallyDifferent)||adAlternatives.find(different)):null;
     if(!next){
-      const inputs=[...ids.map(id=>{const p=photos.get(id);return{id,w:p.w,h:p.h,zones:adZonesFor(id)}}),...adTexts().map(b=>({...b,kind:'text'}))];
+      const inputs=[...ids.map(id=>{const p=photos.get(id);return{id,w:p.w,h:p.h,zones:adZonesFor(id),...adPref(id)}}),...adTexts().map(b=>({...b,kind:'text'}))];
       const tries=inputs.length<=20?5400:inputs.length<=60?2200:1000;
-      adAlternatives=optimizeAdaptive(inputs,tries,(Date.now()+Math.floor(Math.random()*0x7fffffff))>>>0);
+      const opt=adOptions();adAlternatives=optimizeAdaptive(inputs,tries,(Date.now()+Math.floor(Math.random()*0x7fffffff))>>>0,{orientation:opt.orientation,gap:opt.seam==='gap'?opt.edge:0});
       if(adTexts().length){
         const measure=document.createElement('canvas').getContext('2d');
-        adAlternatives=adAlternatives.filter(l=>l.tiles.every(t=>t.kind!=='text'||adFitText(measure,adTexts().find(b=>b.id===t.id),t.w,t.h).size>=42));
+        adAlternatives=adAlternatives.filter(l=>l.tiles.every(t=>t.kind!=='text'||adFitText(measure,adTexts().find(b=>b.id===t.id),t.iw??t.w,t.ih??t.h).size>=42));
       }
       next=shuffle?(adAlternatives.find(substantiallyDifferent)||adAlternatives.find(different)):adAlternatives[0];
     }
     if(state.id!==projectId||adSignature()!==sig||!adOn())return;
     if(!next){
-      adNotice=old&&shuffle?'No additional valid arrangement found. Your current collage is unchanged.':'No valid gapless 16 × 20 layout found. Try smaller required zones, shorter text, or fewer items; nothing was cropped or exported.';
+      adNotice=old&&shuffle?'No additional valid arrangement found. Your current collage is unchanged.':'No valid layout found. Try Auto puzzle orientation, narrower gaps, smaller required zones, shorter text, or fewer items; nothing was cropped or exported.';
       return;
     }
     adViewed.add(next.key);adNotice='';
@@ -484,12 +608,15 @@ function adInit(){
   for(const id of ['adTextValue','adTextFont','adTextSize','adTextColor','adTextBg'])$(id).addEventListener('input',adTextSample);
   $('adPrev').onclick=()=>adStep(-1);$('adNext').onclick=()=>adStep(1);
   $('adFull').onclick=()=>adSetZones([{x:0,y:0,w:1,h:1}]);$('adUndoZone').onclick=()=>adSetZones(adZonesFor(adSelected).slice(0,-1));$('adClear').onclick=()=>adSetZones([]);
-  $('adRemove').onclick=()=>{if(adBusy||!adSelected)return;const id=adSelected;mutate(()=>{state.photoIds=state.photoIds.filter(v=>v!==id);for(const b of state.blocks)if(b.photo===id)assign(b,null);if(state.adaptiveZones)delete state.adaptiveZones[id];delete state.adaptiveLayout});adNotice='Photo removed. Generate a new layout.';adRender()};
+  $('adRemove').onclick=()=>{if(adBusy||!adSelected)return;const id=adSelected;mutate(()=>{state.photoIds=state.photoIds.filter(v=>v!==id);for(const b of state.blocks)if(b.photo===id)assign(b,null);if(state.adaptiveZones)delete state.adaptiveZones[id];if(state.adaptivePrefs)delete state.adaptivePrefs[id];delete state.adaptiveLayout});adNotice='Photo removed. Generate a new layout.';adRender()};
   const layer=$('adZones');
   layer.onpointerdown=e=>{if(adBusy||!adSelected||!e.isPrimary||e.button!==0)return;e.preventDefault();const p=adPoint(e);adDrag={a:p,b:p,id:adSelected,pointer:e.pointerId};layer.setPointerCapture(e.pointerId);adPaintZones()};
   layer.onpointermove=e=>{if(!adDrag||adDrag.pointer!==e.pointerId)return;adDrag.b=adPoint(e);adPaintZones()};
   layer.onpointerup=e=>{if(!adDrag||adDrag.pointer!==e.pointerId)return;const z=adRect(adDrag.a,adPoint(e)),r=layer.getBoundingClientRect();adDrag=null;if(layer.hasPointerCapture(e.pointerId))layer.releasePointerCapture(e.pointerId);if(z.w*r.width>=5&&z.h*r.height>=5)adSetZones([...adZonesFor(adSelected),z]);else adPaintZones()};
   layer.onpointercancel=()=>{adDrag=null;adPaintZones()};layer.onlostpointercapture=()=>{if(adDrag){adDrag=null;adPaintZones()}};
+  $('adPhotoOrientation').onchange=e=>adChangePref('orientation',e.target.value);$('adPhotoRank').onchange=e=>adChangePref('rank',e.target.value);
+  $('adPuzzleOrientation').onchange=e=>adChangeOption('orientation',e.target.value);$('adSeamMode').onchange=e=>adChangeOption('seam',e.target.value);
+  $('adEdgeWidth').onchange=e=>adChangeOption('edge',e.target.value);$('adGapColor').onchange=e=>adChangeOption('color',e.target.value);
   $('adGenerate').onclick=()=>adGenerate(false);$('adShuffle').onclick=()=>adGenerate(true);$('adSave').onclick=()=>adExport(false);$('adCopy').onclick=()=>adExport(true);
 }
 
