@@ -76,5 +76,6 @@
     "api/tools.js": {
       "maxDuration": 45
     }
-  }
+  },
+  "buildCommand": "node scripts/build-app-dates.mjs"
 }
