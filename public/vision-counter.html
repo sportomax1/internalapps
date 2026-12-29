@@ -1,25 +1,181 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Vision Counter</title><style>
-*{box-sizing:border-box}body{margin:0;background:#10141c;color:#eef2f7;font:15px system-ui}main{max-width:1000px;margin:auto;padding:16px}h1{font-size:25px;margin:0}p{color:#aab5c5}button,label.upload{background:#263449;color:white;border:1px solid #46556b;border-radius:10px;padding:11px 15px;cursor:pointer;font:inherit}button:disabled{opacity:.4}button.active{background:#42618b}header,.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}.stage{position:relative;background:#080b10;border-radius:14px;overflow:hidden;min-height:180px;display:grid;place-items:center}video,img{display:block;width:100%;max-height:65vh;object-fit:contain}canvas{position:absolute;pointer-events:none;inset:0;width:100%;height:100%}.stage [hidden]{display:none} .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.stat{background:#1c2533;border-radius:12px;padding:14px;text-align:center}.stat strong{display:block;font-size:32px}.stat small{color:#aab5c5}.settings{display:flex;flex-wrap:wrap;gap:16px;padding:12px 0}input[type=range]{width:110px}#status{color:#aab5c5;min-height:24px}#empty{padding:50px 12px;text-align:center;color:#aab5c5}button:focus-visible{outline:2px solid white} label.upload{position:relative;display:inline-flex;align-items:center;overflow:hidden}label.upload input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}#modelState{font-size:13px;color:#aab5c5;margin:4px 0 10px}#retry{padding:6px 10px;font-size:13px}[hidden]{display:none!important}.org-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:18px 0;flex-wrap:wrap}.org-head h2{margin:0;font-size:24px}.org-head p{margin:6px 0}.org-options{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0}.org-options input[type=search],.org-options select,.photo-card input{background:#182330;color:#eef2f7;border:1px solid #46556b;border-radius:9px;padding:10px;font:inherit;min-width:0}.org-options input[type=search]{flex:1;min-width:150px}.org-options label{font-size:13px}.org-summary{display:flex;gap:8px;flex-wrap:wrap}.org-summary span{background:#1c2533;padding:8px 12px;border-radius:8px}.tag-cloud{display:flex;gap:6px;flex-wrap:wrap;max-height:132px;overflow:auto;margin:10px 0}.tag-cloud button,.tag{font-size:12px;border-radius:20px;background:#263449;padding:5px 9px;overflow-wrap:anywhere}.tag{display:inline-block;margin:2px;color:#cbd5e1}.tag.manual{background:#38545d}.tag-cloud button.active{background:#42618b}.group-title{display:flex;align-items:baseline;justify-content:space-between;margin:20px 0 8px;font-size:17px}.photo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:11px}.photo-card{border:1px solid #344154;background:#1b2532;border-radius:12px;overflow:hidden;min-width:0}.photo-card img{width:100%;height:145px;object-fit:cover;background:#080b10;cursor:zoom-in}.photo-body{padding:9px}.photo-name{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}.photo-card .tags{margin:7px 0;max-height:100px;overflow:auto}.photo-card form{display:flex;gap:4px}.photo-card input{width:100%;padding:6px;font-size:12px}.photo-card button{font-size:12px;padding:6px 8px}.photo-card .remove{margin-top:6px;background:transparent}.org-note{font-size:12px}#orgProgress{width:100%;accent-color:#698aab}#orgStatus{min-height:20px;overflow-wrap:anywhere}#photoViewer{border:1px solid #46556b;border-radius:14px;background:#10141c;color:white;max-width:96vw;max-height:92vh;padding:12px}#photoViewer::backdrop{background:#000b}#photoViewer img{max-height:74vh;max-width:90vw;width:auto;margin:auto}#photoViewer button{float:right;margin-bottom:8px}.org-empty{padding:30px;text-align:center;background:#1c2533;border-radius:12px;color:#aab5c5}@media(max-width:500px){.photo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.photo-card img{height:120px}.org-options button{padding:9px}.org-head{align-items:flex-start}}
-</style></head><body><main><h1>Vision Counter</h1><div class="bar" role="navigation" aria-label="Vision tools"><button id="counterTab" class="active">Live Counter</button><button id="organizerTab">Photo Organizer</button></div><section id="counterPanel"><p>People, hands and extended fingers · on-device detection</p><div class="bar"><label class="upload">Image<input id="imageFile" type="file" accept="image/*" aria-label="Choose image"></label><label class="upload">Video<input id="videoFile" type="file" accept="video/*" aria-label="Choose video"></label><button id="liveBtn">Live camera</button><button id="stop">Stop</button></div><div id="status" role="status">Choose an image, video or live camera.</div><div id="modelState">Models load in the background when media is selected. <button id="retry" type="button" hidden>Retry loading</button></div><div class="stage" id="stage"><div id="empty">Choose an image, video or live camera.</div><img id="photo" hidden alt="Uploaded image"><video id="video" hidden playsinline muted controls></video><canvas id="overlay"></canvas></div><div class="stats"><div class="stat"><strong id="people">—</strong><small>People</small></div><div class="stat"><strong id="handsCount">—</strong><small>Hands</small></div><div class="stat"><strong id="fingers">—</strong><small>Extended fingers</small></div><div class="stat"><strong id="peak">—</strong><small>Peak people</small></div><div class="stat"><strong id="avg">—</strong><small>Average people</small></div><div class="stat"><strong id="samples">0</strong><small>Samples</small></div></div><div class="settings"><label><input type="checkbox" id="boxes" checked> Person boxes</label><label><input type="checkbox" id="skeleton" checked> Hand landmarks</label><label>Person confidence <input id="confidence" type="range" min="30" max="90" value="50"><span id="confLabel">50%</span></label></div><div class="bar"><button id="record" disabled>Record camera</button><button id="export">Export CSV</button><button id="reset">Reset stats</button></div><p>Counts represent visible detections, not unique identities. Finger estimates depend on hand angle and visibility. Maximum four tracked hands per frame.</p></section><section id="organizer" hidden>
-  <div class="org-head"><div><h2>Photo Organizer</h2><p>Find related photos, people and outfits. All analysis runs in your browser.</p></div><label class="upload">Add photos<input id="bulkPhotos" type="file" accept="image/*" multiple aria-label="Add photos"></label></div>
-  <div class="org-options">
-    <label><input id="faceOpt" type="checkbox"> Group similar faces (optional)</label>
-    <label><input id="semanticOpt" type="checkbox"> AI clothing &amp; scene labels (larger model)</label>
-    <button id="analyzePhotos">Analyze / retry</button><button id="cancelPhotos" disabled>Cancel</button>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0d1117"><title>Vision Counter</title><link rel="icon" type="image/svg+xml" href="/favicon.svg"><style>
+:root{color-scheme:dark;--bg:#0d1117;--surface:#151c26;--surface2:#1b2431;--border:#2b3646;--text:#edf1f7;--muted:#9baabd;--accent:#89a9d3;--accent-bg:#35587e;--primary:#466f9d;--danger:#e4a5a5;--radius:15px;--shadow:0 12px 35px #0002}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}
+button,input,select{font:inherit}
+button,label.upload{min-height:40px;border:1px solid var(--border);background:var(--surface2);color:var(--text);border-radius:9px;padding:9px 13px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;transition:background .15s,border-color .15s}
+button:hover,label.upload:hover{background:#273548;border-color:#52647b}
+button:disabled{opacity:.38;cursor:not-allowed}
+button:focus-visible,label.upload:focus-within,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button.primary,label.primary{background:var(--primary);border-color:#5c83af;color:#fff}
+button.primary:hover,label.primary:hover{background:#537ca9}
+button.quiet{background:transparent;color:var(--muted);border-color:transparent}
+button.quiet:hover{background:var(--surface2);color:var(--text)}
+button.compact{min-height:30px;padding:5px 9px;font-size:12px}
+button.danger{color:var(--danger)}
+label.upload{position:relative;overflow:hidden}
+label.upload input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+label.upload:has(input:disabled){opacity:.45;cursor:not-allowed}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent);flex-shrink:0;cursor:pointer}
+input[type=range]{accent-color:var(--accent);width:100%;min-width:70px}
+.workspace{max-width:1500px;margin:auto;padding:26px clamp(16px,3vw,42px) 40px}
+.app-header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:5px 0 22px;border-bottom:1px solid var(--border)}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-mark{height:45px;width:45px;border-radius:12px;background:#25394f;border:1px solid #476789;display:grid;place-items:center;position:relative;box-shadow:0 4px 15px #0003}
+.brand-mark:before{content:"";position:absolute;width:23px;height:23px;border:2px solid #adc9ec;border-radius:6px}
+.brand-mark span{height:8px;width:8px;border-radius:50%;background:#adc9ec}
+h1,h2,h3,p{margin:0}
+h1{font-size:21px;letter-spacing:-.6px;line-height:1.2}
+.brand p{font-size:12px;color:var(--muted);margin-top:3px}
+.home-link{color:var(--muted);font-size:12px;text-decoration:none;white-space:nowrap}
+.home-link:hover{color:var(--text)}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--border);margin:0 0 26px}
+.tabs button{border:0;background:transparent;color:var(--muted);border-radius:0;min-height:51px;padding:11px 17px;border-bottom:2px solid transparent;font-weight:600}
+.tabs button.active{color:var(--text);border-bottom-color:var(--accent);background:linear-gradient(0deg,#22334955,transparent)}
+.section-heading{display:flex;align-items:center;justify-content:space-between;gap:15px;margin:0 0 21px}
+.section-heading h2{font-size:clamp(22px,3vw,29px);letter-spacing:-.7px;line-height:1.2}
+.section-heading p{color:var(--muted);margin-top:5px;font-size:13px}
+.privacy-label{display:flex;gap:7px;align-items:center;font-size:12px;color:var(--muted);white-space:nowrap}
+.privacy-dot,.status-dot{width:7px;height:7px;flex:0 0 7px;border-radius:50%;background:#86b4a6}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);min-width:0}
+.counter-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(290px,340px);gap:18px;align-items:start}
+.panel-header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px 16px;border-bottom:1px solid var(--border);min-height:52px}
+.panel-header h3{font-size:14px;letter-spacing:-.1px;font-weight:650}
+.source-actions{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+.source-actions button,.source-actions .upload{min-height:35px;font-size:12px;padding:7px 10px}
+.stage{position:relative;min-height:420px;margin:12px;background:#090e14;border:1px solid #283444;border-radius:11px;overflow:hidden;display:grid;place-items:center}
+.stage:has(img:not([hidden])),.stage:has(video:not([hidden])){min-height:0}
+.stage img,.stage video{display:block;width:100%;max-height:65vh;object-fit:contain;grid-area:1/1}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#empty{display:flex;flex-direction:column;align-items:center;gap:9px;text-align:center;color:var(--muted);padding:30px}
+#empty strong{font-size:16px;color:var(--text)}
+.empty-mark{display:grid;place-items:center;border:1px solid #32445a;background:#172334;width:64px;height:64px;border-radius:16px;color:#91b0d8;font-size:38px;margin-bottom:5px;line-height:1}
+#empty span{font-size:13px}
+.status-strip{display:flex;align-items:center;gap:8px;margin:3px 15px 0;font-size:13px;color:var(--text);min-height:27px}
+.model-state{margin:4px 15px 15px;color:var(--muted);font-size:12px;overflow-wrap:anywhere}
+#retry{padding:3px 10px;min-height:28px;font-size:12px;margin-left:6px}
+.counter-sidebar{display:grid;gap:14px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--border);margin:0 0 1px}
+.stat{background:var(--surface);padding:15px 14px;display:flex;flex-direction:column;gap:6px;min-height:91px}
+.stat small{font-size:12px;color:var(--muted)}
+.stat strong{font-size:32px;font-weight:650;line-height:1.1;letter-spacing:-1.4px;font-variant-numeric:tabular-nums}
+.stat.secondary strong{font-size:25px;letter-spacing:-.8px}
+.metric-panel{overflow:hidden}
+.settings{padding:6px 16px 15px}
+.setting-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 0;color:var(--text);font-size:13px}
+.setting-row+ .setting-row{border-top:1px solid var(--border)}
+.range-row{display:block;padding-top:9px;border-top:1px solid var(--border)}
+.range-row>span{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+.range-row strong{color:var(--text);font-variant-numeric:tabular-nums}
+.range-row input{margin:13px 0 0}
+.counter-actions{display:flex;gap:8px}
+.counter-actions button{flex:1}
+.footnote{font-size:12px;color:var(--muted);line-height:1.5;margin:16px 0 0}
+.organizer-layout{display:grid;grid-template-columns:minmax(255px,300px) minmax(0,1fr);gap:19px;align-items:start}
+.organizer-sidebar{display:grid;gap:14px;position:sticky;top:16px}
+.organizer-sidebar .footnote{margin:0 3px 0}
+.analysis-body{padding:3px 14px 14px}
+.analysis-option{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 0;border-bottom:1px solid var(--border)}
+.analysis-option strong{display:block;font-size:13px;font-weight:600}
+.analysis-option small{display:block;color:var(--muted);font-size:11px;line-height:1.35;margin-top:3px}
+.included{background:#25384a;color:#b8cce3;border-radius:5px;padding:3px 7px;font-size:10px;white-space:nowrap}
+.analysis-actions{display:flex;gap:7px;padding:13px 0 0}
+.analysis-actions button:first-child{flex:1}
+.analysis-status{margin-top:12px;padding:10px 11px;background:#101822;border-radius:8px;border:1px solid #27364a;overflow-wrap:anywhere}
+#orgStatus{font-size:12px;color:var(--muted);line-height:1.45}
+#orgProgress{display:block;width:100%;height:7px;appearance:none;margin-top:10px;accent-color:var(--accent)}
+#orgProgress::-webkit-progress-bar{background:#263447;border-radius:8px}
+#orgProgress::-webkit-progress-value{background:var(--accent);border-radius:8px}
+.org-summary{padding:3px 14px;display:flex;flex-direction:column;gap:0}
+.org-summary span{display:flex;justify-content:space-between;border-bottom:1px solid var(--border);padding:10px 0;color:var(--muted);font-size:12px}
+.org-summary span strong{color:var(--text);font-size:15px;font-weight:650;font-variant-numeric:tabular-nums}
+.org-summary span:last-child{border:0}
+.catalog-actions{padding:10px 14px 14px;display:flex;gap:7px}
+.catalog-actions button{flex:1;font-size:12px;padding:8px 5px}
+.organizer-content{min-width:0}
+.library-toolbar{padding:12px 14px}
+.filter-row{display:flex;gap:12px;align-items:center}
+.search-field{background:#0e1620;display:flex;align-items:center;gap:7px;flex:1;min-width:0;border-radius:9px;border:1px solid var(--border);padding:0 10px}
+.search-field span{font-size:21px;color:var(--muted)}
+.search-field input{border:0;background:none;color:var(--text);padding:10px 0;width:100%;min-width:0;outline:none}
+.search-field:focus-within{border-color:var(--accent)}
+.search-field input:focus-visible{outline:none}
+.select-field{display:flex;align-items:center;gap:8px;white-space:nowrap;font-size:12px;color:var(--muted)}
+.select-field select{border:1px solid var(--border);background:#0e1620;color:var(--text);border-radius:8px;padding:10px;min-width:140px;max-width:100%}
+.similarity-row{display:flex;align-items:center;gap:10px;margin:12px 0 0;font-size:12px;color:var(--muted)}
+.similarity-row input{flex:1}
+.similarity-row strong{color:var(--text);width:38px;text-align:right}
+.tag-cloud{display:flex;gap:6px;flex-wrap:wrap;max-height:106px;overflow:auto}
+.tag-cloud:not(:empty){padding-top:12px;margin-top:11px;border-top:1px solid var(--border)}
+.tag-cloud button,.tag{font-size:11px;font-weight:500;min-height:25px;border-radius:6px;background:#202d3d;padding:4px 7px;overflow-wrap:anywhere;white-space:normal}
+.tag-cloud button.active{background:#36597e;border-color:#7b9bbf;color:white}
+.photo-groups{min-width:0}
+.group-title{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:20px 0 9px;font-size:15px;font-weight:650;letter-spacing:-.1px}
+.group-title small{font-size:11px;color:var(--muted);font-weight:400;white-space:nowrap}
+.photo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.photo-card{border:1px solid var(--border);background:var(--surface);border-radius:12px;overflow:hidden;min-width:0;box-shadow:0 6px 16px #0002}
+.photo-card img{width:100%;display:block;aspect-ratio:4/3;object-fit:cover;background:#090e14;cursor:zoom-in}
+.photo-body{padding:11px}
+.photo-name{font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}
+.photo-card .tags{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0;max-height:92px;overflow:auto}
+.tag{display:inline-flex;color:#c4d2e2;max-width:100%;margin:0}
+.tag.manual{background:#2c454f}
+.photo-card form{display:flex;gap:5px}
+.photo-card input{width:100%;min-width:0;padding:7px 8px;background:#101822;border:1px solid var(--border);color:var(--text);border-radius:7px;font-size:12px}
+.photo-card button{font-size:12px;padding:5px 8px;min-height:29px}
+.photo-card .tag{font-size:10px;padding:3px 6px;min-height:23px}
+.photo-card .remove{margin-top:7px;background:transparent;border-color:transparent;color:var(--danger);padding:3px 1px;min-height:24px}
+.org-empty{display:flex;align-items:center;justify-content:center;min-height:240px;padding:30px;text-align:center;color:var(--muted);border:1px dashed var(--border);background:#121a24;border-radius:var(--radius);margin-top:16px}
+#photoViewer{border:1px solid var(--border);border-radius:15px;background:var(--surface);color:var(--text);max-width:96vw;max-height:92vh;padding:13px}
+#photoViewer::backdrop{background:#000b}
+.viewer-header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:11px}
+#viewerTitle{overflow:hidden;text-overflow:ellipsis;font-size:13px;white-space:nowrap}
+#photoViewer img{max-height:74vh;max-width:90vw;width:auto;display:block;margin:auto}
+@media(max-width:1000px){.counter-layout{grid-template-columns:minmax(0,1fr) minmax(245px,285px)}.organizer-layout{grid-template-columns:minmax(225px,260px) minmax(0,1fr)}.source-actions{justify-content:flex-start}.media-panel>.panel-header{align-items:flex-start;flex-direction:column}}
+@media(max-width:740px){.workspace{padding:17px 13px 30px}.app-header{padding-bottom:15px}.tabs{margin-bottom:20px}.section-heading{align-items:flex-start;flex-wrap:wrap;margin-bottom:15px}.section-heading p{font-size:12px}.privacy-label{display:none}.counter-layout,.organizer-layout{grid-template-columns:minmax(0,1fr);gap:14px}.organizer-sidebar{position:static;grid-template-columns:1fr;gap:12px}.organizer-sidebar .footnote{display:none}.stage{min-height:280px}.counter-sidebar{gap:11px}.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.stat{padding:11px 10px;min-height:76px}.stat small{font-size:10px}.stat strong{font-size:27px}.stat.secondary strong{font-size:23px}.analysis-body{padding:2px 13px 13px}.org-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:0}.org-summary span{flex-direction:column;gap:4px;border-bottom:0;border-right:1px solid var(--border);padding:9px 12px}.org-summary span:last-child{border:0}.catalog-actions{padding:7px 13px 13px}.photo-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.photo-body{padding:9px}.filter-row{flex-wrap:wrap;gap:8px}.search-field{flex:1 1 100%}.select-field{width:100%;justify-content:space-between}.select-field select{flex:1;min-width:0}.source-actions button,.source-actions .upload{font-size:12px}.org-empty{min-height:160px}}
+@media(max-width:370px){.home-link{display:none}.source-actions{gap:4px}.source-actions button,.source-actions .upload{padding:6px 8px}.photo-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><main class="workspace">
+<header class="app-header"><div class="brand"><div class="brand-mark" aria-hidden="true"><span></span></div><div><h1>Vision Counter</h1><p>Computer vision workspace</p></div></div><a class="home-link" href="/">Internal Apps <span aria-hidden="true">↗</span></a></header>
+<nav class="tabs" aria-label="Vision tools"><button id="counterTab" class="active" type="button" aria-pressed="true">Live Counter</button><button id="organizerTab" type="button" aria-pressed="false">Photo Organizer</button></nav>
+<section id="counterPanel">
+  <div class="section-heading"><div><h2>Live Counter</h2><p>Analyze people, hands and extended fingers in an image, video or live camera.</p></div><span class="privacy-label"><span class="privacy-dot"></span> On-device processing</span></div>
+  <div class="counter-layout">
+    <article class="panel media-panel">
+      <div class="panel-header"><h3>Media source</h3><div class="source-actions"><label class="upload">Image<input id="imageFile" type="file" accept="image/*" aria-label="Choose image"></label><label class="upload">Video<input id="videoFile" type="file" accept="video/*" aria-label="Choose video"></label><button id="liveBtn" class="primary">Live camera</button><button id="stop" class="quiet">Stop</button></div></div>
+      <div class="stage" id="stage"><div id="empty"><div class="empty-mark" aria-hidden="true">⌖</div><strong>No media selected</strong><span>Choose an image or video, or start the camera.</span></div><img id="photo" hidden alt="Uploaded image"><video id="video" hidden playsinline muted controls></video><canvas id="overlay"></canvas></div>
+      <div class="status-strip"><span class="status-dot"></span><span id="status" role="status">Choose an image, video or live camera.</span></div>
+      <div id="modelState" class="model-state">Models load in the background when media is selected. <button id="retry" type="button" hidden>Retry loading</button></div>
+    </article>
+    <aside class="counter-sidebar">
+      <section class="panel metric-panel"><div class="panel-header"><h3>Detection summary</h3><button id="reset" class="quiet compact">Reset</button></div><div class="stats"><div class="stat"><small>People</small><strong id="people">—</strong></div><div class="stat"><small>Hands</small><strong id="handsCount">—</strong></div><div class="stat"><small>Extended fingers</small><strong id="fingers">—</strong></div><div class="stat secondary"><small>Peak people</small><strong id="peak">—</strong></div><div class="stat secondary"><small>Average people</small><strong id="avg">—</strong></div><div class="stat secondary"><small>Samples</small><strong id="samples">0</strong></div></div></section>
+      <section class="panel settings-panel"><div class="panel-header"><h3>Detection settings</h3></div><div class="settings"><label class="setting-row"><span>Person bounding boxes</span><input type="checkbox" id="boxes" checked></label><label class="setting-row"><span>Hand landmarks</span><input type="checkbox" id="skeleton" checked></label><label class="range-row"><span>Person confidence <strong id="confLabel">50%</strong></span><input id="confidence" type="range" min="30" max="90" value="50"></label></div></section>
+      <div class="counter-actions"><button id="record" disabled>Record camera</button><button id="export">Export CSV</button></div>
+    </aside>
   </div>
-  <p id="orgStatus" role="status">Choose photos to start. Basic detection uses a lightweight model; additional models are downloaded only when enabled.</p>
-  <progress id="orgProgress" hidden value="0" max="1"></progress>
-  <div class="org-summary" id="orgSummary"></div>
-  <div class="org-options">
-    <input id="tagSearch" type="search" placeholder="Search names or #tags" aria-label="Search photos">
-    <select id="groupMode" aria-label="Group photos"><option value="all">All photos</option><option value="faces">Similar faces</option><option value="outfits">Similar outfits</option><option value="photos">Similar photos</option><option value="tags">By tag</option></select>
-    <label id="thresholdWrap" hidden>Similarity <input id="similarity" type="range" min="50" max="95" value="80"> <span id="similarityLabel">80%</span></label>
-    <button id="exportPhotos">Export tags</button><button id="clearPhotos">Clear photos</button>
-  </div>
-  <div id="tagCloud" class="tag-cloud"></div><div id="groups"></div>
-  <p class="org-note">Face groups are anonymous similarity suggestions, not verified identities. Outfit colors are estimated from body regions; clothing type and scene labels are AI estimates. Photos and tags are stored locally in this browser when storage is available.</p>
+  <p class="footnote">Counts represent visible detections, not unique identities. Finger estimates depend on hand angle and visibility. Maximum four tracked hands per frame.</p>
 </section>
-<dialog id="photoViewer"><button id="viewerClose">Close</button><p id="viewerTitle"></p><img id="viewerImage" alt="Selected photo"></dialog></main><script>
+<section id="organizer" hidden>
+  <div class="section-heading"><div><h2>Photo Organizer</h2><p>Catalog, tag and group photos by people, outfits and visual similarity.</p></div><label class="upload primary add-photos"><span aria-hidden="true">＋</span> Add photos<input id="bulkPhotos" type="file" accept="image/*" multiple aria-label="Add photos"></label></div>
+  <div class="organizer-layout">
+    <aside class="organizer-sidebar">
+      <section class="panel analysis-panel"><div class="panel-header"><h3>Analysis</h3></div><div class="analysis-body"><div class="analysis-option"><div><strong>People &amp; objects</strong><small>Automatic tags and estimated outfit colors</small></div><span class="included">Basic</span></div>
+      <label class="analysis-option"><div><strong>Similar faces</strong><small>Anonymous face likeness groups</small></div><input id="faceOpt" type="checkbox"></label>
+      <label class="analysis-option"><div><strong>Clothing &amp; scenes</strong><small>Optional larger AI model</small></div><input id="semanticOpt" type="checkbox"></label>
+      <div class="analysis-actions"><button id="analyzePhotos" class="primary">Analyze / retry</button><button id="cancelPhotos" disabled>Cancel</button></div>
+      <div class="analysis-status"><p id="orgStatus" role="status">Choose photos to start.</p><progress id="orgProgress" hidden value="0" max="1"></progress></div></div></section>
+      <section class="panel catalog-panel"><div class="panel-header"><h3>Catalog</h3></div><div class="org-summary" id="orgSummary"></div><div class="catalog-actions"><button id="exportPhotos">Export tags</button><button id="clearPhotos" class="danger">Clear photos</button></div></section>
+      <p class="footnote">Resized photo copies, tags and similarity data stay in this browser. Face groups are suggestions, not verified identities.</p>
+    </aside>
+    <div class="organizer-content"><section class="panel library-toolbar"><div class="filter-row"><label class="search-field"><span aria-hidden="true">⌕</span><input id="tagSearch" type="search" placeholder="Search photos or #tags" aria-label="Search photos"></label><label class="select-field"><span>Group by</span><select id="groupMode" aria-label="Group photos"><option value="all">All photos</option><option value="faces">Similar faces</option><option value="outfits">Similar outfits</option><option value="photos">Similar photos</option><option value="tags">Tags</option></select></label></div><label id="thresholdWrap" class="similarity-row" hidden><span>Similarity threshold</span><input id="similarity" type="range" min="50" max="95" value="80"><strong id="similarityLabel">80%</strong></label><div id="tagCloud" class="tag-cloud"></div></section>
+    <div id="groups" class="photo-groups"></div>
+    <p class="footnote">Outfit colors are estimates from detected body regions. Clothing type and scene labels are AI estimates. Optional models require an initial download.</p></div>
+  </div>
+</section>
+<dialog id="photoViewer"><div class="viewer-header"><p id="viewerTitle"></p><button id="viewerClose">Close</button></div><img id="viewerImage" alt="Selected photo"></dialog></main>
+<script>
+
 (()=>{'use strict';
 const $=id=>document.getElementById(id), v=$('video'), img=$('photo'), canvas=$('overlay'), ctx=canvas.getContext('2d');
 let model=null,handModel=null,handResult=null,source=null,stream=null,url=null,epoch=0,busy=false,rows=[],rec=null,last=null,timer=null,loading=null,modelErrors=[],imageDirty=true,lastTime=-1,liveStart=0;
@@ -60,7 +216,8 @@ $('export').onclick=()=>{download(new Blob(['seconds,people,hands,fingers\n'+row
 $('record').onclick=()=>{if(rec&&rec.state==='recording'){rec.stop();return}if(!stream){setStatus('Start the live camera first');return}try{let chunks=[],r=new MediaRecorder(stream);rec=r;r.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};r.onstop=()=>{let type=r.mimeType||'video/webm';if(chunks.length)download(new Blob(chunks,{type}),'camera-recording.'+(type.includes('mp4')?'mp4':'webm'));$('record').textContent='Record camera'};r.start();$('record').textContent='Stop recording';setStatus('Recording camera…')}catch(e){setStatus('Recording unavailable: '+e.message)}};
 setStatus('Choose an image, video or live camera.');
 })();
-</script><script>(()=>{
+</script><script>
+(()=>{
 'use strict';
 const $=id=>document.getElementById(id), el=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n};
 let records=[],db=null,run=null,faceModel=null,semanticModel=null,storageWarning='',generation=0;
@@ -87,23 +244,102 @@ function photoSim(a,b){if(!a?.bits||!b?.bits)return 0;let diff=0;for(let i=0;i<a
 function outfitSim(a,b){if(!a?.upper||!b?.upper)return 0;let s=a.lower&&b.lower?.length?(.72*overlap(a.upper,b.upper)+.28*overlap(a.lower,b.lower)):overlap(a.upper,b.upper);if(a.type&&b.type&&a.type!==b.type)s*=.72;return s}
 function faceSim(a,b){if(!a?.length||a.length!==b?.length)return 0;return Math.max(0,1-Math.sqrt(a.reduce((s,v,i)=>s+(v-b[i])**2,0))/2)}
 function script(url){return new Promise((resolve,reject)=>{const s=el('script');s.async=true;s.src=url;const id=setTimeout(()=>{s.remove();reject(Error('Script download timed out'))},20000);s.onload=()=>{clearTimeout(id);resolve()};s.onerror=()=>{clearTimeout(id);s.remove();reject(Error('Script download failed'))};document.head.appendChild(s)})}
-async function faces(){if(faceModel)return faceModel;if(!window.faceapi)await script('https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js');const base='https://cdn.jsdelivr.net/gh/justadudewhohacks/face-api.js@master/weights';await timeout(Promise.all([faceapi.nets.tinyFaceDetector.loadFromUri(base),faceapi.nets.faceLandmark68TinyNet.loadFromUri(base),faceapi.nets.faceRecognitionNet.loadFromUri(base)]),50000);return faceModel=faceapi}
+// Face-api 0.22 bundles an old TFJS runtime. Keep it in its own browser realm
+// so the current COCO-SSD TensorFlow runtime never shares its backend registry.
+function faceRealm(){
+  'use strict';
+  let active=null,api=null;
+  const send=(type,id,data)=>parent.postMessage({visionFace:true,type,id,...data},'*');
+  function fail(e){if(active!==null){const id=active;active=null;send('error',id,{message:String(e?.message||e||'Face analysis failed')})}}
+  window.addEventListener('unhandledrejection',e=>{if(active!==null){e.preventDefault();fail(e.reason)}});
+  window.addEventListener('error',e=>{if(active!==null)fail(e.error||e.message)});
+  function load(url){return new Promise((resolve,reject)=>{const s=document.createElement('script');s.src=url;s.onload=resolve;s.onerror=()=>reject(Error('Could not download face library'));document.head.appendChild(s)})}
+  function loadImage(src){return new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=()=>reject(Error('Cannot decode photo for face analysis'));im.src=src})}
+  window.addEventListener('message',async e=>{
+    if(e.source!==parent||!e.data?.visionFaceRequest||active!==null)return;
+    const {id,cmd,src}=e.data;active=id;
+    try{
+      let result;
+      if(cmd==='init'){
+        if(!window.faceapi)await load('https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js');
+        api=window.faceapi;if(!api)throw Error('Face library unavailable');
+        // The CPU backend is intentionally separate from COCO-SSD GPU state.
+        if(api.tf?.setBackend)await api.tf.setBackend('cpu');
+        if(api.tf?.ready)await api.tf.ready();
+        const base='https://cdn.jsdelivr.net/gh/justadudewhohacks/face-api.js@master/weights';
+        await Promise.all([api.nets.tinyFaceDetector.loadFromUri(base),api.nets.faceLandmark68TinyNet.loadFromUri(base),api.nets.faceRecognitionNet.loadFromUri(base)]);
+        result=true;
+      }else if(cmd==='detect'){
+        if(!api)throw Error('Face models are not initialized');
+        const im=await loadImage(src);
+        const found=await api.detectAllFaces(im,new api.TinyFaceDetectorOptions({inputSize:320,scoreThreshold:.45})).withFaceLandmarks(true).withFaceDescriptors();
+        result=found.map(x=>Array.from(x.descriptor));
+      }else throw Error('Unknown face request');
+      if(active===id){active=null;send('result',id,{result})}
+    }catch(err){if(active===id)fail(err)}
+  });
+  send('ready',null,{});
+}
+let faceRealmFrame=null,faceRealmReady=null,faceRealmPending=new Map(),faceRealmSequence=0,faceRealmListener=null;
+function resetFaceRealm(reason='Face analysis canceled'){
+  for(const [id,p] of faceRealmPending){clearTimeout(p.timer);p.reject(Error(reason))}
+  faceRealmPending.clear();
+  if(faceRealmListener)window.removeEventListener('message',faceRealmListener);
+  faceRealmListener=null;
+  if(faceRealmFrame)faceRealmFrame.remove();
+  faceRealmFrame=null;faceRealmReady=null;faceModel=null;
+}
+function createFaceRealm(){
+  if(faceRealmReady)return faceRealmReady;
+  const frame=el('iframe');frame.hidden=true;frame.title='Local face analysis runtime';frame.setAttribute('aria-hidden','true');frame.setAttribute('sandbox','allow-scripts');
+  faceRealmFrame=frame;
+  const ready=new Promise((resolve,reject)=>{
+    const key='ready',timer=setTimeout(()=>{faceRealmPending.delete(key);reject(Error('Face runtime did not start'))},15000);
+    faceRealmPending.set(key,{resolve,reject,timer});
+    faceRealmListener=e=>{
+      if(e.source!==frame.contentWindow||!e.data?.visionFace)return;
+      const {type,id,result,message}=e.data,key=type==='ready'?'ready':id,p=faceRealmPending.get(key);
+      if(!p)return;
+      faceRealmPending.delete(key);clearTimeout(p.timer);
+      if(type==='ready'||type==='result')p.resolve(result);else p.reject(Error(message||'Face runtime error'));
+    };
+    window.addEventListener('message',faceRealmListener);
+    frame.srcdoc='<!doctype html><meta charset="utf-8"><script>('+faceRealm.toString()+')();<'+'/script>';
+    document.body.appendChild(frame);
+  });faceRealmReady=ready;return ready;
+}
+async function faceRequest(cmd,src,ms){
+  await createFaceRealm();
+  if(!faceRealmFrame)throw Error('Face runtime closed');
+  const id=++faceRealmSequence;
+  return new Promise((resolve,reject)=>{
+    const timer=setTimeout(()=>{faceRealmPending.delete(id);reject(Error(cmd==='init'?'Face model download timed out':'Face detection timed out'))},ms);
+    faceRealmPending.set(id,{resolve,reject,timer});
+    try{faceRealmFrame.contentWindow.postMessage({visionFaceRequest:true,id,cmd,src},'*')}catch(e){clearTimeout(timer);faceRealmPending.delete(id);reject(e)}
+  });
+}
+async function faces(){
+  if(faceModel)return faceModel;
+  try{await faceRequest('init',null,90000);return faceModel={detect:async c=>{try{return await faceRequest('detect',c.toDataURL('image/jpeg',.9),45000)}catch(e){resetFaceRealm(e.message);throw e}}}}
+  catch(e){resetFaceRealm(e.message);throw e}
+}
+
 async function semantic(){if(semanticModel)return semanticModel;const mod=await timeout(import('https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2/dist/transformers.min.js'),30000);mod.env.allowLocalModels=false;mod.env.useBrowserCache=true;return semanticModel=await timeout(mod.pipeline('zero-shot-image-classification','Xenova/clip-vit-base-patch32',{quantized:true,progress_callback:p=>{if(run&&!run.cancel&&p.status==='progress')st('Downloading optional AI model '+Math.round(p.progress||0)+'%')}}),180000)}
 const sceneLabels=['indoors','outdoors','beach','mountains','forest','city street','sports venue','restaurant','home interior','snowy landscape','lake or river','other scene'];
 const clothingLabels=['t-shirt','button-down shirt','polo shirt','sweater','hoodie','jacket','coat','dress','tank top','jersey','suit','unclear clothing'];
-async function classify(fn,c,labels){let result=await fn(c.toDataURL('image/jpeg',.85),labels);return result?.[0]?.score>=.24?result[0].label:null}
+async function classify(fn,c,labels){let result=await timeout(fn(c.toDataURL('image/jpeg',.85),labels),45000);return result?.[0]?.score>=.24?result[0].label:null}
 async function importPhotos(files){if(run||$('bulkPhotos').disabled){st('Cancel current analysis before importing more photos.');return}let token=generation,added=0,failed=0; $('bulkPhotos').disabled=true;$('analyzePhotos').disabled=true;try{for(const f of files){if(token!==generation)break;st('Importing '+f.name+'…');const u=URL.createObjectURL(f);try{let i=await image(u),c=scaled(i),r={id:globalThis.crypto?.randomUUID?.()||Date.now()+'-'+Math.random(),name:f.name,src:c.toDataURL('image/jpeg',.84),manual:[],auto:[],state:'Pending',sig:signature(c),faces:[],outfits:[],created:Date.now()};if(token!==generation)break;records.push(r);await save(r);added++}catch(e){failed++}finally{URL.revokeObjectURL(u)}}}finally{$('bulkPhotos').disabled=false;$('analyzePhotos').disabled=false;render();st('Imported '+added+' photo'+(added===1?'':'s')+(failed?' · '+failed+' could not be opened':'')+'. Saved as resized catalog copies.');}if(added&&!run&&token===generation)analyze()}
 async function analyze(){if(run||!records.length){if(!records.length)st('Add photos first.');return}const job={cancel:false};run=job;const doFaces=$('faceOpt').checked,doSemantic=$('semanticOpt').checked;$('analyzePhotos').disabled=true;$('bulkPhotos').disabled=true;$('cancelPhotos').disabled=false;$('faceOpt').disabled=$('semanticOpt').disabled=true;const progress=$('orgProgress');progress.hidden=false;progress.max=records.length;progress.value=0;let detector=null,fd=null,clip=null,modelIssues=[],done=0;
 try{st('Loading people and object detector…');try{detector=await window.visionCounterPeople()}catch(e){modelIssues.push('People/object model: '+e.message)}
 if(doFaces&&!job.cancel){st('Loading optional face similarity models…');try{fd=await faces()}catch(e){modelIssues.push('Face model: '+e.message)}}
 if(doSemantic&&!job.cancel){st('Loading optional clothing and scene model…');try{clip=await semantic()}catch(e){modelIssues.push('Clothing/scene model: '+e.message)}}
-for(const r of [...records]){if(job.cancel)break;if(!records.includes(r))continue;st('Analyzing '+(done+1)+' / '+records.length+': '+r.name);let auto=new Set(),outfits=[],descriptors=[],issues=[...modelIssues],people=null;try{let c=scaled(await image(r.src));r.sig=signature(c);if(detector){try{let preds=await detector.detect(c,80,.42),person=preds.filter(x=>x.class==='person');people=person.length;auto.add(people===1?'1-person':people+'-people');for(let x of preds)if(x.class!=='person')auto.add(normalize(x.class));for(const p of person.slice(0,8)){let [x,y,w,h]=p.bbox;if(w<28||h<60)continue;let upper=crop(c,[x+w*.22,y+h*.25,w*.56,h*.26]),lower=crop(c,[x+w*.25,y+h*.56,w*.5,h*.28]);if(!upper)continue;let o={upper:hist(upper),lower:lower?hist(lower):null,type:null};auto.add(topColor(o.upper)+'-upper-clothing');if(o.lower)auto.add(topColor(o.lower)+'-lower-region');if(clip&&outfits.length<4){try{let type=await classify(clip,upper,clothingLabels);if(type&&type!=='unclear clothing'){o.type=normalize(type);auto.add(o.type)}}catch(e){issues.push('Clothing analysis failed')}}outfits.push(o)}}catch(e){issues.push('Object detection failed: '+e.message)}}
-if(fd){try{const found=await fd.detectAllFaces(c,new fd.TinyFaceDetectorOptions({inputSize:416,scoreThreshold:.45})).withFaceLandmarks(true).withFaceDescriptors();descriptors=found.map(a=>Array.from(a.descriptor));if(found.length)auto.add(found.length===1?'1-face':found.length+'-faces')}catch(e){issues.push('Face analysis failed: '+e.message)}}
-if(clip){try{let label=await classify(clip,c,sceneLabels);if(label&&label!=='other scene')auto.add(normalize(label))}catch(e){issues.push('Scene analysis failed: '+e.message)}}
+for(const r of [...records]){if(job.cancel)break;if(!records.includes(r))continue;st('Analyzing '+(done+1)+' / '+records.length+': '+r.name);let auto=new Set(),outfits=[],descriptors=[],faceSuccess=false,issues=[...modelIssues],people=null;try{let c=scaled(await image(r.src));r.sig=signature(c);if(detector){try{let preds=await timeout(detector.detect(c,80,.42),30000),person=preds.filter(x=>x.class==='person');people=person.length;auto.add(people===1?'1-person':people+'-people');for(let x of preds)if(x.class!=='person')auto.add(normalize(x.class));for(const p of person.slice(0,8)){let [x,y,w,h]=p.bbox;if(w<28||h<60)continue;let upper=crop(c,[x+w*.22,y+h*.25,w*.56,h*.26]),lower=crop(c,[x+w*.25,y+h*.56,w*.5,h*.28]);if(!upper)continue;let o={upper:hist(upper),lower:lower?hist(lower):null,type:null};auto.add(topColor(o.upper)+'-upper-clothing');if(o.lower)auto.add(topColor(o.lower)+'-lower-region');if(clip&&outfits.length<4){try{let type=await classify(clip,upper,clothingLabels);if(type&&type!=='unclear clothing'){o.type=normalize(type);auto.add(o.type)}}catch(e){issues.push('Clothing analysis failed: '+e.message);clip=null;semanticModel=null}}outfits.push(o)}}catch(e){const message='Object detection failed: '+e.message;issues.push(message);modelIssues.push(message);detector=null}}
+if(fd){try{descriptors=await fd.detect(c);faceSuccess=true;if(descriptors.length)auto.add(descriptors.length===1?'1-face':descriptors.length+'-faces')}catch(e){const message='Face analysis failed: '+e.message;issues.push(message);modelIssues.push(message);fd=null}}
+if(clip){try{let label=await classify(clip,c,sceneLabels);if(label&&label!=='other scene')auto.add(normalize(label))}catch(e){issues.push('Scene analysis failed: '+e.message);clip=null;semanticModel=null}}
 if(job.cancel)break;
-if(detector){r.people=people;r.outfits=outfits}else if(r.people!==undefined){for(const t of r.auto||[])auto.add(t)}
-if(fd)r.faces=descriptors;
-if(!doFaces||!fd)for(const t of r.auto||[])if(/^\d+-(face|faces)$/.test(t))auto.add(t);
+if(people!==null){r.people=people;r.outfits=outfits}else if(r.people!==undefined){for(const t of r.auto||[])auto.add(t)}
+if(faceSuccess)r.faces=descriptors;
+if(!faceSuccess)for(const t of r.auto||[])if(/^\d+-(face|faces)$/.test(t))auto.add(t);
 if(!clip)for(const t of r.auto||[])if([...clothingLabels,...sceneLabels].map(normalize).includes(t))auto.add(t);
 r.auto=[...auto].filter(Boolean);r.state=issues.length?'Partial · '+issues.join('; '):'Analyzed';await save(r);
 }catch(e){r.state='Failed: '+e.message;await save(r)}done++;progress.value=done;render();await new Promise(resolve=>setTimeout(resolve,0))}
@@ -111,7 +347,7 @@ st(job.cancel?'Canceled after '+done+' photo(s).': 'Processed '+done+' photo(s).
 }catch(e){st('Analysis error: '+e.message)}finally{run=null;$('analyzePhotos').disabled=false;$('bulkPhotos').disabled=false;$('cancelPhotos').disabled=true;$('faceOpt').disabled=$('semanticOpt').disabled=false;progress.hidden=true;render()}}
 function cluster(list,matcher,threshold){const groups=[];for(const item of list){let best=null,bestScore=threshold;for(const g of groups){let score=matcher(item.value,g.rep);if(score>=bestScore){bestScore=score;best=g}}if(!best){best={rep:item.value,items:new Set()};groups.push(best)}best.items.add(item.record)}return groups.filter(g=>g.items.size>1).sort((a,b)=>b.items.size-a.items.size).map(g=>[...g.items])}
 function filtered(){let q=$('tagSearch').value.toLowerCase().trim().split(/\s+/).filter(Boolean);return records.filter(r=>q.every(t=>r.name.toLowerCase().includes(t)||tags(r).some(tag=>tag.includes(normalize(t)))))}
-function render(){const list=filtered(),mode=$('groupMode').value,threshold=Number($('similarity').value)/100;$('similarityLabel').textContent=$('similarity').value+'%';$('thresholdWrap').hidden=!['faces','outfits','photos'].includes(mode);const summary=$('orgSummary');summary.replaceChildren(...[records.length+' photos',records.filter(r=>r.state==='Analyzed'||r.state?.startsWith('Partial')).length+' processed',new Set(records.flatMap(tags)).size+' tags'].map(s=>el('span','',s)));const cloud=$('tagCloud'),counts=new Map();for(const r of records)for(const t of tags(r))counts.set(t,(counts.get(t)||0)+1);cloud.replaceChildren();for(const [t,n] of [...counts].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).slice(0,100)){let b=el('button',$('tagSearch').value==='#'+t?'active':'','#'+t+' ('+n+')');b.onclick=()=>{$('tagSearch').value=$('tagSearch').value==='#'+t?'':'#'+t;render()};cloud.append(b)}
+function render(){const list=filtered(),mode=$('groupMode').value,threshold=Number($('similarity').value)/100;$('similarityLabel').textContent=$('similarity').value+'%';$('thresholdWrap').hidden=!['faces','outfits','photos'].includes(mode);const summary=$('orgSummary');summary.replaceChildren(...[[records.length,'Photos'],[records.filter(r=>r.state==='Analyzed'||r.state?.startsWith('Partial')).length,'Processed'],[new Set(records.flatMap(tags)).size,'Tags']].map(([n,label])=>{let row=el('span','',label);row.append(el('strong','',String(n)));return row}));const cloud=$('tagCloud'),counts=new Map();for(const r of records)for(const t of tags(r))counts.set(t,(counts.get(t)||0)+1);cloud.replaceChildren();for(const [t,n] of [...counts].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).slice(0,100)){let b=el('button',$('tagSearch').value==='#'+t?'active':'','#'+t+' ('+n+')');b.onclick=()=>{$('tagSearch').value=$('tagSearch').value==='#'+t?'':'#'+t;render()};cloud.append(b)}
 let groups=[];
 if(mode==='all')groups=[['Photos',list]];
 if(mode==='tags')for(const t of [...new Set(list.flatMap(tags))].sort())groups.push(['#'+t,list.filter(r=>tags(r).includes(t))]);
@@ -121,11 +357,11 @@ for(let [name,items] of groups){if(!items.length)continue;let title=el('h3','gro
 function view(r){const d=$('photoViewer');$('viewerImage').src=r.src;$('viewerTitle').textContent=r.name;if(d.showModal)d.showModal();else d.setAttribute('open','')}
 $('viewerClose').onclick=()=>{const d=$('photoViewer');if(d.close)d.close();else d.removeAttribute('open')};
 $('bulkPhotos').onchange=e=>{const files=Array.from(e.target.files||[]);e.target.value='';importPhotos(files)};
-$('analyzePhotos').onclick=analyze;$('cancelPhotos').onclick=()=>{if(run){run.cancel=true;st('Cancel requested; waiting for current operation…')}};
+$('analyzePhotos').onclick=analyze;$('cancelPhotos').onclick=()=>{if(run){run.cancel=true;resetFaceRealm();st('Cancel requested; waiting for current operation…')}};
 $('tagSearch').oninput=render;$('groupMode').onchange=render;$('similarity').oninput=render;
 $('exportPhotos').onclick=()=>{const quote=s=>'"'+String(s??'').replace(/"/g,'""')+'"';let csv=['filename,people,automatic_tags,custom_tags,status',...records.map(r=>[r.name,r.people,(r.auto||[]).filter(t=>!(r.excluded||[]).includes(t)).join(' '),(r.manual||[]).join(' '),r.state].map(quote).join(','))].join('\n');const url=URL.createObjectURL(new Blob([csv],{type:'text/csv'})),a=el('a');a.href=url;a.download='vision-photo-tags.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);st('Exported tags for '+records.length+' photos.')};
 $('clearPhotos').onclick=async()=>{if(run){st('Cancel analysis first.');return}if(!confirm('Remove all saved photos and tags from this browser?'))return;generation++;records=[];try{await transaction('readwrite',s=>s.clear())}catch(e){storageWarning='Could not clear saved catalog.'}render();st('Photo catalog cleared.')};
-$('counterTab').onclick=()=>{$('counterPanel').hidden=false;$('organizer').hidden=true;$('counterTab').classList.add('active');$('organizerTab').classList.remove('active')};$('organizerTab').onclick=()=>{window.visionCounterStop();$('counterPanel').hidden=true;$('organizer').hidden=false;$('counterTab').classList.remove('active');$('organizerTab').classList.add('active');render()};
+$('counterTab').onclick=()=>{$('counterPanel').hidden=false;$('organizer').hidden=true;$('counterTab').classList.add('active');$('organizerTab').classList.remove('active');$('counterTab').setAttribute('aria-pressed','true');$('organizerTab').setAttribute('aria-pressed','false')};$('organizerTab').onclick=()=>{window.visionCounterStop();$('counterPanel').hidden=true;$('organizer').hidden=false;$('counterTab').classList.remove('active');$('organizerTab').classList.add('active');$('counterTab').setAttribute('aria-pressed','false');$('organizerTab').setAttribute('aria-pressed','true');render()};
 (async()=>{$('bulkPhotos').disabled=true;$('analyzePhotos').disabled=true;try{db=await openDB();records=await transaction('readonly',s=>s.getAll())||[];records.sort((a,b)=>a.created-b.created);if(records.length)st('Restored '+records.length+' photos from this browser.')}catch(e){storageWarning='Browser storage is unavailable; catalog lasts for this session.';st('Add photos to begin.')}finally{$('bulkPhotos').disabled=false;$('analyzePhotos').disabled=false}render()})();
 })();
 </script></body></html>
